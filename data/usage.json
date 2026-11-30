@@ -1,7 +1,7 @@
 {
  "months": {
   "2026-11": {
-   "usd": 27.99132,
+   "usd": 28.567571,
    "runs": [
     {
      "at": "2026-11-04T18:15:30.109715+00:00",
@@ -2281,6 +2281,84 @@
       "output": 38421,
       "cache_read": 89878,
       "cache_write": 47463
+     }
+    },
+    {
+     "at": "2026-11-30T06:05:40.245707+00:00",
+     "edition_id": "2026-11-30",
+     "mode": "full",
+     "backend": "api",
+     "usd": 0.576251,
+     "equivalent_usd": 0.576251,
+     "calls": 19,
+     "by_task": {
+      "probe": {
+       "calls": 1,
+       "usd": 2.5e-05,
+       "equivalent_usd": 2.5e-05,
+       "failed": 0
+      },
+      "discover": {
+       "calls": 1,
+       "usd": 0.224473,
+       "equivalent_usd": 0.224473,
+       "failed": 0
+      },
+      "triage": {
+       "calls": 2,
+       "usd": 0.008207,
+       "equivalent_usd": 0.008207,
+       "failed": 0
+      },
+      "editor": {
+       "calls": 1,
+       "usd": 0.043613,
+       "equivalent_usd": 0.043613,
+       "failed": 0
+      },
+      "medium": {
+       "calls": 3,
+       "usd": 0.087033,
+       "equivalent_usd": 0.087033,
+       "failed": 0
+      },
+      "briefs": {
+       "calls": 1,
+       "usd": 0.015492,
+       "equivalent_usd": 0.015492,
+       "failed": 0
+      },
+      "featured": {
+       "calls": 1,
+       "usd": 0.048002,
+       "equivalent_usd": 0.048002,
+       "failed": 0
+      },
+      "gaming": {
+       "calls": 1,
+       "usd": 0.101714,
+       "equivalent_usd": 0.101714,
+       "failed": 0
+      },
+      "forum_sonnet": {
+       "calls": 2,
+       "usd": 0.040906,
+       "equivalent_usd": 0.040906,
+       "failed": 0
+      },
+      "forum_haiku": {
+       "calls": 6,
+       "usd": 0.006786,
+       "equivalent_usd": 0.006786,
+       "failed": 0
+      }
+     },
+     "stopped": "",
+     "tokens": {
+      "input": 58433,
+      "output": 30963,
+      "cache_read": 80228,
+      "cache_write": 54061
      }
     }
    ]
