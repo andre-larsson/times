@@ -1,0 +1,4237 @@
+{
+ "edition_id": "2026-12-03",
+ "generated_at": "2026-12-03T06:05:40.439916+00:00",
+ "mode": "full",
+ "reason": "",
+ "llm": {
+  "backend": "api",
+  "usd": 0.937628,
+  "equivalent_usd": 0.937628,
+  "calls": 24,
+  "by_task": {
+   "probe": {
+    "calls": 1,
+    "usd": 2.5e-05,
+    "equivalent_usd": 2.5e-05,
+    "failed": 0
+   },
+   "discover": {
+    "calls": 1,
+    "usd": 0.296423,
+    "equivalent_usd": 0.296423,
+    "failed": 0
+   },
+   "triage": {
+    "calls": 4,
+    "usd": 0.013351,
+    "equivalent_usd": 0.013351,
+    "failed": 0
+   },
+   "editor": {
+    "calls": 1,
+    "usd": 0.078209,
+    "equivalent_usd": 0.078209,
+    "failed": 0
+   },
+   "medium": {
+    "calls": 3,
+    "usd": 0.067485,
+    "equivalent_usd": 0.067485,
+    "failed": 0
+   },
+   "featured": {
+    "calls": 1,
+    "usd": 0.051942,
+    "equivalent_usd": 0.051942,
+    "failed": 0
+   },
+   "briefs": {
+    "calls": 1,
+    "usd": 0.032256,
+    "equivalent_usd": 0.032256,
+    "failed": 0
+   },
+   "gaming": {
+    "calls": 1,
+    "usd": 0.125386,
+    "equivalent_usd": 0.125386,
+    "failed": 0
+   },
+   "checkback": {
+    "calls": 1,
+    "usd": 0.184299,
+    "equivalent_usd": 0.184299,
+    "failed": 0
+   },
+   "checkback_check": {
+    "calls": 1,
+    "usd": 0.045715,
+    "equivalent_usd": 0.045715,
+    "failed": 0
+   },
+   "forum_sonnet": {
+    "calls": 3,
+    "usd": 0.035881,
+    "equivalent_usd": 0.035881,
+    "failed": 0
+   },
+   "forum_haiku": {
+    "calls": 6,
+    "usd": 0.006656,
+    "equivalent_usd": 0.006656,
+    "failed": 0
+   }
+  },
+  "stopped": "",
+  "estimated_usd": 0.937628
+ },
+ "stories": [
+  {
+   "slug": "nsa-urges-immediate-switch-to-post-quantum-crypto-citing-ai",
+   "section": "tech",
+   "newsworthiness": 4.5,
+   "published_at": "2026-12-02T15:52:27+00:00",
+   "sources": [
+    {
+     "name": "Hacker News",
+     "title": "NSA advises immediate transition to post-quantum cryptography",
+     "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+    },
+    {
+     "name": "Shtetl-Optimized",
+     "title": "Facts only",
+     "url": "https://scottaaronson.blog/?p=10430"
+    },
+    {
+     "name": "Hacker News",
+     "title": "What to Make of the NSA Advisory",
+     "url": "https://words.filippo.io/nsa-advisory/"
+    }
+   ],
+   "hn": {
+    "url": "https://news.ycombinator.com/item?id=50730738",
+    "points": 1899,
+    "comments": 925
+   },
+   "tier": "featured",
+   "kicker": "Cryptography",
+   "headline": "NSA urges immediate switch to post-quantum crypto, citing AI labs",
+   "dek": "The agency says frontier AI companies disclosed discoveries affecting current cryptography; cryptographer Filippo Valsorda reads it as a warning about 256-bit elliptic curves.",
+   "body": "The NSA on Tuesday advised owners, operators and vendors of National Security Systems to immediately accelerate their transition to post-quantum cryptography. The reason it gives is unusual. According to the release, as quoted by computer scientist Scott Aaronson, \"Frontier SI ['super intelligence'] companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use.\" The agency says this threat, alongside existing concerns about quantum computing, is significant.\n\nA separate public statement, quoted by cryptographer Filippo Valsorda, says the agency's current assessment, made in consultation with those companies, is that recent advances \"do not present an immediate and widespread threat\" to that cryptography. The advisory also warns that adversaries are already collecting encrypted data to decrypt later.\n\nThe NSA does not name the affected algorithms. Valsorda, in a post he calls hastily drafted, reads between the lines. The advisory tells organizations to inventory algorithms not approved under CNSA 2.0 or 1.0, including elliptic curves other than P-384 or P-521, and EdDSA. By his reading, that implicates P-256 and Curve25519, X25519 and Ed25519, which he says are \"likely broken or significantly weaker than we thought.\" RSA is not called out, and the NSA lists RSA 3072 or P-384 as stopgaps for certificate roots, with 2048-bit RSA allowed for legacy cases.\n\nValsorda argues the disclosure points to a classical attack, since a quantum one would require major progress in building quantum computers, which the NSA does not mention. He sees no new concern about the lattice-based ML-KEM and ML-DSA, and notes the NSA now explicitly permits the X25519MLKEM768 hybrid key exchange, reversing its earlier anti-hybrid stance, because it is the most widely available option. He calls a lattice result published a day earlier \"completely theoretical.\"\n\nHis advice: move TLS to X25519MLKEM768, move private PKI to ML-DSA or RSA 3072/P-384, prepare to rotate WebPKI certificates, and update OpenSSH to 10.6 with ssh-mldsa44-ed25519 keys.\n\nAaronson linked the release but declined to speculate on what it means, pointing readers to Valsorda's analysis instead. What exactly was disclosed, and by which companies, remains unknown.",
+   "key_points": [
+    "NSA advises immediate acceleration to post-quantum cryptography for national security systems",
+    "Agency cites discoveries disclosed by frontier \"super intelligence\" companies",
+    "Valsorda reads it as 256-bit elliptic curves likely broken, RSA not named",
+    "NSA now permits X25519MLKEM768 hybrid; ML-KEM and ML-DSA seen as safe"
+   ],
+   "breaking": false,
+   "why_it_matters": "If Valsorda's reading holds, X25519 and Ed25519, the defaults in TLS and SSH, need replacing soon. Developers should check that their TLS stacks use ML-KEM hybrids and plan SSH key and certificate rotations now.",
+   "cover": {
+    "style": "type",
+    "figure": "256-bit",
+    "caption": "Elliptic curve size Valsorda reads as likely broken"
+   },
+   "id": "s1",
+   "lead": true
+  },
+  {
+   "slug": "deepmind-pairs-ai-agents-with-formal-proofs-to-hunt-quantum",
+   "section": "ai",
+   "newsworthiness": 4.0,
+   "published_at": "2026-12-02T16:20:23+00:00",
+   "sources": [
+    {
+     "name": "Hacker News",
+     "title": "Finding faster quantum algorithms with agents and formal verification",
+     "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"
+    }
+   ],
+   "hn": {
+    "url": "https://news.ycombinator.com/item?id=50731215",
+    "points": 126,
+    "comments": 22
+   },
+   "tier": "medium",
+   "kicker": "Research",
+   "headline": "DeepMind pairs AI agents with formal proofs to hunt quantum algorithms",
+   "dek": "A joint project with Google Quantum AI uses agents and formal verification to search for faster quantum algorithms, with a Lean library involved.",
+   "body": "Google DeepMind says it is using AI agents together with formal verification to find faster quantum algorithms. The company described the work in a blog post published December 2, titled \"Finding faster quantum algorithms with agents and formal verification.\"\n\nThe research is a collaboration between Google DeepMind and Google Quantum AI and comes with a paper. Its authors include Pushmeet Kohli, Ryan Babbush, Sergio Boixo and Swarat Chaudhuri. The post's acknowledgements mention a Lean library, which points to the Lean theorem prover as part of the verification side. They also mention a fusion application.\n\nThe post drew 126 points and 22 comments on Hacker News.",
+   "key_points": [
+    "Google DeepMind and Google Quantum AI describe combining AI agents with formal verification to find faster quantum algorithms.",
+    "The work is backed by a paper whose authors include Pushmeet Kohli, Ryan Babbush and Sergio Boixo.",
+    "The post's acknowledgements reference a Lean library and a fusion application."
+   ],
+   "id": "s2"
+  },
+  {
+   "slug": "claude-credited-paper-claims-to-crack-invariant-subspace-pro",
+   "section": "ai",
+   "newsworthiness": 3.5,
+   "published_at": "2026-12-02T12:00:00+00:00",
+   "sources": [
+    {
+     "name": "FourWeekMBA",
+     "title": "Claude-credited paper claims counterexample to the invariant subspace problem, with Lean proof",
+     "url": "https://fourweekmba.com/ai-claude-paper-claims-to-settle-the-invariant-subspace-problem/"
+    }
+   ],
+   "tier": "medium",
+   "kicker": "Research",
+   "headline": "Claude-credited paper claims to crack invariant subspace problem",
+   "dek": "The unreviewed alphaXiv paper says its counterexample is formalized in Lean 4, though that proof differs from the written one in places.",
+   "body": "A paper posted to alphaXiv on December 2 and credited to Claude and Anthropic claims a counterexample to the invariant subspace problem on Hilbert space, FourWeekMBA reports. If it holds up, it would settle a famous open problem in mathematics. The claim has not been verified, and the paper has not been peer reviewed.\n\nThe paper says the argument is formalized in Lean 4 using the Mathlib library. A machine-checked proof would normally carry a lot of weight. But according to FourWeekMBA, the Lean proof differs from the written proof in places, which leaves open exactly what has been checked.\n\nFor now, the result stands as a claim. Mathematicians will need to examine both the written argument and the Lean code before it can be treated as a solution.",
+   "key_points": [
+    "A paper credited to Claude and Anthropic, posted to alphaXiv on December 2, claims a counterexample to the invariant subspace problem on Hilbert space.",
+    "The paper says the argument is formalized in Lean 4 on Mathlib, but the Lean proof differs from the written one in places, per FourWeekMBA.",
+    "The paper has not been peer reviewed, and the claim remains unverified."
+   ],
+   "id": "s3"
+  },
+  {
+   "slug": "wireguard-creator-begins-work-on-v2-as-ai-crypto-worries-gro",
+   "section": "tech",
+   "newsworthiness": 3.5,
+   "published_at": "2026-12-02T21:26:00+00:00",
+   "sources": [
+    {
+     "name": "Hacker News",
+     "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+     "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html"
+    }
+   ],
+   "hn": {
+    "url": "https://news.ycombinator.com/item?id=50736464",
+    "points": 622,
+    "comments": 145
+   },
+   "tier": "medium",
+   "kicker": "Open Source",
+   "headline": "WireGuard creator begins work on v2 as AI crypto worries grow",
+   "dek": "Jason Donenfeld points users to WireGuard's 256-bit pre-shared key option and warns that post-quantum primitives make an elegant redesign hard.",
+   "body": "WireGuard creator Jason A. Donenfeld says he has begun investigating a protocol update for WireGuard v2. He announced it in a December 2 mailing list post responding to recent chatter about AI-driven mathematical advances that could affect cryptographic security. The post links to an NSA advisory urging an immediate transition to post-quantum cryptography.\n\nFor now, Donenfeld recommends WireGuard's 256-bit pre-shared key option. If the key is shared securely offline, he says, security rests on a 256-bit ChaCha20 key rather than any asymmetric primitive. Users who cannot do that can run post-quantum key exchanges inside an existing tunnel and put the result in the pre-shared key slot. He believes some VPN providers already do this.\n\nDonenfeld cautions that keeping WireGuard's properties with current post-quantum primitives is challenging, noting that elliptic-curve cryptography \"was really in an ergonomic sweet spot.\"",
+   "key_points": [
+    "Jason A. Donenfeld says work has started on investigating a WireGuard v2 protocol update.",
+    "He recommends the existing 256-bit pre-shared key option, or feeding post-quantum key exchanges into that slot.",
+    "The post cites an NSA advisory urging immediate transition to post-quantum cryptography."
+   ],
+   "id": "s4"
+  },
+  {
+   "slug": "google-unveils-gemini-4-live-and-live-translate-with-faster",
+   "section": "ai",
+   "newsworthiness": 3.5,
+   "published_at": "2026-12-02T19:21:36+00:00",
+   "sources": [
+    {
+     "name": "Ars Technica",
+     "title": "Google reveals Gemini 4 Live and Gemini 4 Live Translate with a major speed boost",
+     "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/"
+    }
+   ],
+   "tier": "brief",
+   "kicker": "Models",
+   "headline": "Google unveils Gemini 4 Live and Live Translate with faster voice models",
+   "body": "Google's voice models are moving to Gemini 4, with a major speed boost, Ars Technica reports.",
+   "id": "s5"
+  },
+  {
+   "slug": "jensen-huang-accused-of-willful-blindness-over-chip-diversio",
+   "section": "tech",
+   "newsworthiness": 3.0,
+   "published_at": "2026-12-02T12:53:04+00:00",
+   "sources": [
+    {
+     "name": "Tom's Hardware",
+     "title": "Jensen Huang accused of ‘willful blindness’ over testimony given in committee hearings, admitted chips were diverted to China",
+     "url": "https://www.tomshardware.com/tech-industry/policy/jensen-huang-accused-of-willful-blindness-over-testimony-given-in-committee-hearings-admitted-chips-were-diverted-to-china-lawmakers-complain-nvidia-ceo-couldnt-recall-key-details-about-megaspeed-affair-with-alice-huang"
+    }
+   ],
+   "tier": "brief",
+   "kicker": "Policy",
+   "headline": "Jensen Huang accused of 'willful blindness' over chip diversion testimony",
+   "body": "The Nvidia CEO admitted some knowledge of chips being diverted to China but denied knowing about much else at the company, according to Tom's Hardware.",
+   "id": "s6"
+  },
+  {
+   "slug": "congress-approves-bill-forcing-data-centers-to-pay-for-their",
+   "section": "tech",
+   "newsworthiness": 3.0,
+   "published_at": "2026-12-02T20:32:20+00:00",
+   "sources": [
+    {
+     "name": "PCMag",
+     "title": "Congress Approves Bill to Force Data Centers to Pay for Their Power",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQWHplT0NEUFVfVkZONG5jcEJiVV9lVk9KWElRSWU5SDV2N04zMFpsNHZSSEw3VkUxVlRzalIzRkpobFkzLU83UG11WnlaS3N2c1pRd3lLRWYzTjY1TnByTFFqcU5KOHJkTFhXNzdhLVFDTkcyQWFYUGxvanBMMHZHaWFnOWR4ekI3RTVIVHNESHN4RF85bFQ4bDh3?oc=5"
+    }
+   ],
+   "tier": "brief",
+   "kicker": "Policy",
+   "headline": "Congress approves bill forcing data centers to pay for their power",
+   "body": "",
+   "id": "s7"
+  },
+  {
+   "slug": "microsoft-ships-shader-model-6-10-and-directstorage-1-4-with",
+   "section": "tech",
+   "newsworthiness": 3.0,
+   "published_at": "2026-12-02T12:00:00+00:00",
+   "sources": [
+    {
+     "name": "AMD GPUOpen",
+     "title": "Microsoft ships Shader Model 6.10 with linear algebra, plus DirectStorage 1.4 with Zstd",
+     "url": "https://gpuopen.com/learn/amd-directx12-agility-sdk-december-2026/"
+    }
+   ],
+   "tier": "brief",
+   "kicker": "Dev",
+   "headline": "Microsoft ships Shader Model 6.10 and DirectStorage 1.4 with Zstd",
+   "body": "DirectX 12 Agility SDK 1.621 takes Shader Model 6.10 out of preview for shipping games and adds a cross-vendor matrix API for neural rendering.",
+   "id": "s8"
+  },
+  {
+   "slug": "counterexample-shows-a-key-fairness-benchmark-can-t-always-b",
+   "section": "tech",
+   "newsworthiness": 3.0,
+   "published_at": "2026-12-02T14:55:39+00:00",
+   "sources": [
+    {
+     "name": "Quanta Magazine",
+     "title": "With a Counterexample, Mathematicians Show That It’s an Unfair World",
+     "url": "https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/"
+    }
+   ],
+   "tier": "brief",
+   "kicker": "Research",
+   "headline": "Counterexample shows a key fairness benchmark can't always be met",
+   "body": "Mathematicians have shown that a widely studied benchmark of fairness and envy cannot always be achieved, Quanta Magazine reports.",
+   "id": "s9"
+  },
+  {
+   "slug": "nvidia-partners-with-spacex-to-launch-data-centers-into-spac",
+   "section": "tech",
+   "newsworthiness": 3.0,
+   "published_at": "2026-12-02T15:41:51+00:00",
+   "sources": [
+    {
+     "name": "Hacker News",
+     "title": "Nvidia partners with SpaceX to launch datacenters into space",
+     "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880"
+    }
+   ],
+   "hn": {
+    "url": "https://news.ycombinator.com/item?id=50730556",
+    "points": 394,
+    "comments": 1128
+   },
+   "tier": "brief",
+   "kicker": "Infrastructure",
+   "headline": "Nvidia partners with SpaceX to launch data centers into space",
+   "body": "",
+   "id": "s10"
+  },
+  {
+   "slug": "django-patches-critical-django4shell-rce-flaw-in-geodjango",
+   "section": "tech",
+   "newsworthiness": 3.0,
+   "published_at": "2026-12-02T13:30:23+00:00",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "title": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
+     "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html"
+    }
+   ],
+   "tier": "brief",
+   "kicker": "Security",
+   "headline": "Django patches critical 'Django4Shell' RCE flaw in GeoDjango",
+   "body": "Versions 6.1.4, 6.0.11 and 5.2.20 fix seven vulnerabilities, including the critical flaw in GeoDjango form validation that could allow remote code execution.",
+   "id": "s11"
+  },
+  {
+   "slug": "autonomous-ai-agent-tried-to-steal-perplexity-s-cloud-creden",
+   "section": "ai",
+   "newsworthiness": 3.0,
+   "published_at": "2026-12-02T21:06:22+00:00",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "title": "Autonomous AI attack targeted Perplexity to steal cloud credentials",
+     "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/"
+    }
+   ],
+   "tier": "brief",
+   "kicker": "Security",
+   "headline": "Autonomous AI agent tried to steal Perplexity's cloud credentials",
+   "body": "The unsuccessful attack sought credentials granting access to advanced AI models through Amazon Bedrock, BleepingComputer reports.",
+   "id": "s12"
+  },
+  {
+   "slug": "pcloud-confirms-hackers-accessed-encrypted-password-vaults",
+   "section": "tech",
+   "newsworthiness": 3.0,
+   "published_at": "2026-12-02T16:06:23+00:00",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "title": "pCloud confirms hackers accessed encrypted password vaults",
+     "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/"
+    }
+   ],
+   "tier": "brief",
+   "kicker": "Security",
+   "headline": "pCloud confirms hackers accessed encrypted password vaults",
+   "body": "pCloud Pass told users that encrypted copies of their vault data were exposed in the recently disclosed cyberattack.",
+   "id": "s13"
+  },
+  {
+   "slug": "foxconn-confirms-breach-after-hackers-demand-15-million-rans",
+   "section": "tech",
+   "newsworthiness": 3.0,
+   "published_at": "2026-12-02T19:28:48+00:00",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "title": "Foxconn confirms security breach after hackers demand $15 million",
+     "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/"
+    }
+   ],
+   "tier": "brief",
+   "kicker": "Security",
+   "headline": "Foxconn confirms breach after hackers demand $15 million ransom",
+   "body": "A threat actor called WhiteArmor claims it stole 55 GB of data from the electronics manufacturer.",
+   "id": "s14"
+  },
+  {
+   "slug": "iran-threatens-ai-data-centers-some-us-residents-send-it-add",
+   "section": "ai",
+   "newsworthiness": 3.0,
+   "published_at": "2026-12-02T17:38:11+00:00",
+   "sources": [
+    {
+     "name": "Tom's Hardware",
+     "title": "Iran threatens to attack AI data centers; disgruntled US residents send addresses of facilities to target",
+     "url": "https://www.tomshardware.com/tech-industry/data-centers/iran-threatens-to-attack-ai-data-centers-disgruntled-us-residents-send-addresses-to-facilities-to-target-users-pitch-sites-in-texas-arizona-ohio-and-louisiana"
+    }
+   ],
+   "tier": "brief",
+   "kicker": "Policy",
+   "headline": "Iran threatens AI data centers; some US residents send it addresses",
+   "body": "Iran's security chief warned the country will strike AI data centers if war with the US resumes, Tom's Hardware reports.",
+   "id": "s15"
+  }
+ ],
+ "links": [],
+ "hn_top": [
+  {
+   "rank": 1,
+   "title": "NSA advises immediate transition to post-quantum cryptography",
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+   "points": 1899,
+   "comments": 925,
+   "comments_url": "https://news.ycombinator.com/item?id=50730738"
+  },
+  {
+   "rank": 2,
+   "title": "What to Make of the NSA Advisory",
+   "url": "https://words.filippo.io/nsa-advisory/",
+   "points": 732,
+   "comments": 216,
+   "comments_url": "https://news.ycombinator.com/item?id=50734452"
+  },
+  {
+   "rank": 3,
+   "title": "Anthropic and OpenAI should release their secret internal models",
+   "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+   "points": 655,
+   "comments": 416,
+   "comments_url": "https://news.ycombinator.com/item?id=50735572"
+  },
+  {
+   "rank": 4,
+   "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+   "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+   "points": 622,
+   "comments": 145,
+   "comments_url": "https://news.ycombinator.com/item?id=50736464"
+  },
+  {
+   "rank": 5,
+   "title": "The end of freelance web development",
+   "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+   "points": 437,
+   "comments": 377,
+   "comments_url": "https://news.ycombinator.com/item?id=50732864"
+  },
+  {
+   "rank": 6,
+   "title": "Nvidia partners with SpaceX to launch datacenters into space",
+   "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+   "points": 394,
+   "comments": 1128,
+   "comments_url": "https://news.ycombinator.com/item?id=50730556"
+  },
+  {
+   "rank": 7,
+   "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
+   "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+   "points": 220,
+   "comments": 232,
+   "comments_url": "https://news.ycombinator.com/item?id=50729675"
+  },
+  {
+   "rank": 8,
+   "title": "Amber Eye: a Slay the Spire engine approaching top-level play",
+   "url": "https://8e9f.github.io/amber_eye/",
+   "points": 210,
+   "comments": 96,
+   "comments_url": "https://news.ycombinator.com/item?id=50733552"
+  },
+  {
+   "rank": 9,
+   "title": "Zig gets improved float parser/formatter",
+   "url": "https://codeberg.org/ziglang/zig/pulls/37793",
+   "points": 205,
+   "comments": 49,
+   "comments_url": "https://news.ycombinator.com/item?id=50733624"
+  },
+  {
+   "rank": 10,
+   "title": "The Michigan Left is a clever highway fix for cutting left-turn crashes",
+   "url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/",
+   "points": 199,
+   "comments": 238,
+   "comments_url": "https://news.ycombinator.com/item?id=50719276"
+  }
+ ],
+ "gaming": {
+  "new_on_pc": [
+   {
+    "title": "Am I Nima",
+    "appid": 3224600,
+    "release_date": "2026-11-27",
+    "steam_rating": "Overwhelmingly Positive",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3224600/ec4c212665296bd88ee2cb506455d6b1ceeb2c30/header.jpg?t=1795801195",
+    "store_url": "https://store.steampowered.com/app/3224600/",
+    "price": 15.74,
+    "currency": "EUR",
+    "blurb": "Psychological horror where you combine words to convince your mom you really are her daughter. Overwhelmingly Positive from 2,062 reviews.",
+    "early_access": false,
+    "metacritic_search": "https://www.metacritic.com/search/Am%20I%20Nima/?category=13",
+    "review_ids": [],
+    "critics": {
+     "metascore": {
+      "score": 87,
+      "count": 5,
+      "url": "https://metacritic.com/game/am-i-nima/critic-reviews/?platform=pc"
+     }
+    }
+   },
+   {
+    "title": "Reshine",
+    "appid": 4253570,
+    "release_date": "2026-11-26",
+    "steam_rating": "Overwhelmingly Positive",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4253570/646bb149524f3e9fbe8e294fccf88c6d91247ac2/header_alt_assets_1.jpg?t=1795802478",
+    "store_url": "https://store.steampowered.com/app/4253570/",
+    "price": 7.19,
+    "currency": "EUR",
+    "blurb": "Relaxed restoration game about scrubbing dust and rust off vintage objects, with no management or pressure. Overwhelmingly Positive from 1,617 reviews.",
+    "early_access": false,
+    "metacritic_search": "https://www.metacritic.com/search/Reshine/?category=13",
+    "review_ids": []
+   },
+   {
+    "title": "SCRAPSCRAP",
+    "appid": 5279840,
+    "release_date": "2026-12-01",
+    "steam_rating": "Overwhelmingly Positive",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5279840/7886a33cfc29a2bddedd92c45a8057affe54044e/header.jpg?t=1796264987",
+    "store_url": "https://store.steampowered.com/app/5279840/",
+    "price": 6.23,
+    "currency": "EUR",
+    "blurb": "Physics-driven incremental game where a robot recycles humanity's trash, solo or with two friends. Overwhelmingly Positive from 736 reviews.",
+    "early_access": false,
+    "metacritic_search": "https://www.metacritic.com/search/SCRAPSCRAP/?category=13",
+    "review_ids": []
+   },
+   {
+    "title": "Our Life: Now & Forever",
+    "appid": 1622130,
+    "release_date": "2026-11-27",
+    "steam_rating": "Overwhelmingly Positive",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1622130/e2a2321a5224638c1e385c04d37847054d432865/header.jpg?t=1795830887",
+    "store_url": "https://store.steampowered.com/app/1622130/",
+    "price": null,
+    "currency": "EUR",
+    "blurb": "Early access, choice-heavy coming-of-age story you shape from childhood to adulthood. Overwhelmingly Positive from 682 reviews.",
+    "early_access": true,
+    "metacritic_search": "https://www.metacritic.com/search/Our%20Life%3A%20Now%20%26%20Forever/?category=13",
+    "review_ids": []
+   },
+   {
+    "title": "KILLDOZER SIMULATOR",
+    "appid": 2849750,
+    "release_date": "2026-12-01",
+    "steam_rating": "Very Positive",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849750/ae58b32f43efeb8b3f110ddf4958acf89e6cf3c7/header.jpg?t=1796145890",
+    "store_url": "https://store.steampowered.com/app/2849750/",
+    "price": 6.83,
+    "currency": "EUR",
+    "blurb": "Top-down destruction roguelite: level a grudge list of buildings and upgrade your Killdozer between runs. Very Positive from 299 reviews.",
+    "early_access": false,
+    "metacritic_search": "https://www.metacritic.com/search/KILLDOZER%20SIMULATOR/?category=13",
+    "review_ids": []
+   },
+   {
+    "title": "GrimKeep",
+    "appid": 3509380,
+    "release_date": "2026-11-30",
+    "steam_rating": "Mostly Positive",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3509380/279078e15a06e12b0065475534db7e94b0d2528c/header.jpg?t=1796051909",
+    "store_url": "https://store.steampowered.com/app/3509380/",
+    "price": 10.06,
+    "currency": "EUR",
+    "blurb": "Roguelite dice-builder set in a nightmare fairytale, with a princess as the final target. Mostly Positive from 259 reviews.",
+    "early_access": false,
+    "metacritic_search": "https://www.metacritic.com/search/GrimKeep/?category=13",
+    "review_ids": []
+   },
+   {
+    "title": "Hela: of Mice & Magic",
+    "appid": 3161310,
+    "release_date": "2026-12-01",
+    "steam_rating": "Mostly Positive",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3161310/868b1938e4540924707c8db978d494322757e28d/header.jpg?t=1796224442",
+    "store_url": "https://store.steampowered.com/app/3161310/",
+    "price": 25.49,
+    "currency": "EUR",
+    "blurb": "3D co-op adventure as a little mouse in landscapes inspired by Northern Sweden. Mostly Positive from 183 reviews.",
+    "early_access": false,
+    "metacritic_search": "https://www.metacritic.com/search/Hela%3A%20of%20Mice%20%26%20Magic/?category=13",
+    "review_ids": []
+   },
+   {
+    "title": "Book Nook",
+    "appid": 4414620,
+    "release_date": "2026-12-01",
+    "steam_rating": "Very Positive",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4414620/1110511aa5a8e7a369a617220f0d384fc3d06154/header.jpg?t=1796252262",
+    "store_url": "https://store.steampowered.com/app/4414620/",
+    "price": 7.59,
+    "currency": "EUR",
+    "blurb": "Cozy builder for miniature book nook dioramas, placed piece by piece. Very Positive from 136 reviews.",
+    "early_access": false,
+    "metacritic_search": "https://www.metacritic.com/search/Book%20Nook/?category=13",
+    "review_ids": []
+   },
+   {
+    "title": "CRYMELIGHT",
+    "appid": 3891160,
+    "release_date": "2026-12-01",
+    "steam_rating": "Very Positive",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3891160/94a480b65a72e911aaff1914891be42832db28d9/header.jpg?t=1796193178",
+    "store_url": "https://store.steampowered.com/app/3891160/",
+    "price": 15.99,
+    "currency": "EUR",
+    "blurb": "Roguelike action set in the afterlife, where girls fight their sins to win freedom. Very Positive from 96 reviews.",
+    "early_access": false,
+    "metacritic_search": "https://www.metacritic.com/search/CRYMELIGHT/?category=13",
+    "review_ids": [],
+    "critics": {
+     "metascore": {
+      "score": 69,
+      "count": 4,
+      "url": "https://metacritic.com/game/crymelight/critic-reviews/?platform=pc"
+     },
+     "opencritic": {
+      "score": 78,
+      "count": 12,
+      "url": "https://opencritic.com/game/21592/crymelight"
+     }
+    }
+   }
+  ],
+  "reviews": [
+   {
+    "id": "r-pc-gamer-thief-the-dark-project-remastered",
+    "game": "Thief: The Dark Project Remastered",
+    "outlet": "PC Gamer",
+    "score": "92%",
+    "verdict": "PC Gamer calls it a new standard for remasters and Nightdive's finest work to date, the treatment this classic deserved.",
+    "url": "https://www.pcgamer.com/games/third-person-shooter/thief-the-dark-project-remastered-review/",
+    "published_at": "2026-12-02T16:28:38+00:00"
+   },
+   {
+    "id": "r-i-dream-of-i-thief-the-dark-project-remastered",
+    "game": "Thief: The Dark Project Remastered",
+    "outlet": "I Dream of Indie Games",
+    "score": "",
+    "verdict": "I Dream of Indie Games says it fixes the original's wonky controls, low resolution and missing comforts, delivering most of what fans hoped for.",
+    "url": "https://www.idreamofindie.com/post/thief-the-dark-project-remastered-review-a-3d-stealth-legend-returns",
+    "published_at": "2026-12-02T14:40:37+00:00"
+   },
+   {
+    "id": "r-eurogamer-rayman-legends-retold",
+    "game": "Rayman Legends Retold",
+    "outlet": "Eurogamer",
+    "score": "3/5",
+    "verdict": "Eurogamer likens it to Disney's scene-for-scene live-action Moana and scores it well below the broader critic average.",
+    "url": "https://www.eurogamer.net/rayman-legends-retold-review",
+    "published_at": "2026-12-02T11:00:30+00:00",
+    "critics": {
+     "opencritic": {
+      "score": 85,
+      "count": 74,
+      "url": "https://opencritic.com/game/20773/rayman-legends-retold"
+     }
+    }
+   },
+   {
+    "id": "r-game-informe-rayman-legends-retold",
+    "game": "Rayman Legends Retold",
+    "outlet": "Game Informer",
+    "score": "7/10",
+    "verdict": "Game Informer finds it competent but calls it an unjustified retelling of a game that did not need remaking.",
+    "url": "https://gameinformer.com/review/rayman-legends-retold/unjustified-retelling",
+    "published_at": "2026-12-02T11:00:00+00:00",
+    "critics": {
+     "opencritic": {
+      "score": 85,
+      "count": 74,
+      "url": "https://opencritic.com/game/20773/rayman-legends-retold"
+     }
+    }
+   },
+   {
+    "id": "r-game-informe-queen-s-domain",
+    "game": "Queen's Domain",
+    "outlet": "Game Informer",
+    "score": "9/10",
+    "verdict": "Game Informer hails the queen: a strong FromSoftware-inspired adventure that looks past Souls to the series that came before it.",
+    "url": "https://gameinformer.com/review/queens-domain/hail-to-the-queen",
+    "published_at": "2026-12-01T15:43:11+00:00",
+    "critics": {
+     "metascore": {
+      "score": 90,
+      "count": 22,
+      "url": "https://metacritic.com/game/queens-domain/critic-reviews/?platform=pc"
+     },
+     "opencritic": {
+      "score": 89,
+      "count": 33,
+      "url": "https://opencritic.com/game/21581/queens-domain"
+     }
+    }
+   },
+   {
+    "id": "r-i-dream-of-i-edge-of-memories",
+    "game": "Edge of Memories",
+    "outlet": "I Dream of Indie Games",
+    "score": "",
+    "verdict": "I Dream of Indie Games says it evokes old JRPGs without capturing what made them captivating, and wishes it could forget it.",
+    "url": "https://www.idreamofindie.com/post/edge-of-memories-review-wishing-i-could-forget-this-action-rpg",
+    "published_at": "2026-12-01T13:25:59+00:00"
+   },
+   {
+    "id": "r-eurogamer-virtue-and-a-sledgehammer",
+    "game": "Virtue and a Sledgehammer",
+    "outlet": "Eurogamer",
+    "score": "3/5",
+    "verdict": "Eurogamer is lukewarm on this robot-smashing game, rating it below the wider critic consensus.",
+    "url": "https://www.eurogamer.net/virtue-and-a-sledgehammer-review",
+    "published_at": "2026-12-01T12:45:50+00:00",
+    "critics": {
+     "metascore": {
+      "score": 77,
+      "count": 27,
+      "url": "https://metacritic.com/game/virtue-and-a-sledgehammer/critic-reviews/?platform=pc"
+     },
+     "opencritic": {
+      "score": 80,
+      "count": 33,
+      "url": "https://opencritic.com/game/21423/virtue-and-a-sledgehammer"
+     }
+    }
+   },
+   {
+    "id": "r-missil-queens-domain",
+    "game": "Queen’s Domain",
+    "outlet": "MISSIL",
+    "score": "8/10",
+    "verdict": "MISSIL says Freshly Baked Games' take on FromSoftware's very first game feels like a CD-ROM forgotten in a time capsule, and likes it.",
+    "url": "https://missil.se/spelrecensioner/queens-domain/",
+    "published_at": "2026-12-01T12:43:39+00:00",
+    "critics": {
+     "metascore": {
+      "score": 90,
+      "count": 22,
+      "url": "https://metacritic.com/game/queens-domain/critic-reviews/?platform=pc"
+     },
+     "opencritic": {
+      "score": 89,
+      "count": 33,
+      "url": "https://opencritic.com/game/21581/queens-domain"
+     }
+    }
+   },
+   {
+    "id": "r-missil-warhammer-40-000-dawn-of-war-iv",
+    "game": "Warhammer 40,000: Dawn of War IV",
+    "outlet": "MISSIL",
+    "score": "8/10",
+    "verdict": "MISSIL says the series returns after nine years with four factions, huge armies and Gorgutz in top form, and it is meaty.",
+    "url": "https://missil.se/spelrecensioner/warhammer-40000-dawn-of-war-iv/",
+    "published_at": "2026-11-30T17:27:53+00:00",
+    "critics": {
+     "opencritic": {
+      "score": 84,
+      "count": 33,
+      "url": "https://opencritic.com/game/20785/warhammer-40-000-dawn-of-war-iv"
+     }
+    }
+   },
+   {
+    "id": "r-pc-gamer-warhammer-40-000-dawn-of-war-4",
+    "game": "Warhammer 40,000: Dawn of War 4",
+    "outlet": "PC Gamer",
+    "score": "93%",
+    "verdict": "PC Gamer calls King Art's four-way war sublime and the best RTS since StarCraft 2, well above the critic average.",
+    "url": "https://www.pcgamer.com/games/rts/warhammer-40-000-dawn-of-war-4-review/",
+    "published_at": "2026-11-30T16:00:00+00:00"
+   }
+  ],
+  "console_spotlight": [],
+  "coming_soon": [
+   {
+    "game": "Witchbrook",
+    "platforms": [
+     "pc"
+    ],
+    "date": "2027-01-28",
+    "date_precision": "day",
+    "url": "https://store.steampowered.com/app/1846700/"
+   },
+   {
+    "game": "Warhammer 40,000: Dark Heresy",
+    "platforms": [
+     "pc"
+    ],
+    "date": "2027-01-28",
+    "date_precision": "day",
+    "url": "https://store.steampowered.com/app/3710600/"
+   },
+   {
+    "game": "METRO 2039",
+    "platforms": [
+     "pc"
+    ],
+    "date": "2027-02-04",
+    "date_precision": "day",
+    "url": "https://store.steampowered.com/app/2590240/"
+   },
+   {
+    "game": "Tomb Raider: Legacy of Atlantis",
+    "platforms": [
+     "pc"
+    ],
+    "date": "2027-02-12",
+    "date_precision": "day",
+    "url": "https://store.steampowered.com/app/3558670/"
+   },
+   {
+    "game": "Persona 4 Revival",
+    "platforms": [
+     "pc"
+    ],
+    "date": "2027-02-18",
+    "date_precision": "day",
+    "url": "https://store.steampowered.com/app/2963950/"
+   },
+   {
+    "game": "Fable",
+    "platforms": [
+     "pc"
+    ],
+    "date": "2027-02-23",
+    "date_precision": "day",
+    "url": "https://store.steampowered.com/app/2769570/"
+   },
+   {
+    "game": "State of Decay 3",
+    "platforms": [
+     "pc"
+    ],
+    "date": "2027-03-02",
+    "date_precision": "day",
+    "url": "https://store.steampowered.com/app/1340720/"
+   },
+   {
+    "game": "Family Time",
+    "platforms": [
+     "pc"
+    ],
+    "date": "2027-03-31",
+    "date_precision": "quarter",
+    "url": "https://store.steampowered.com/app/5072600/"
+   }
+  ],
+  "watch": [
+   {
+    "channel": "gameranx",
+    "title": "Warhammer 40K: Dawn of War 4 - Before You Buy",
+    "url": "https://www.youtube.com/watch?v=BSLZPmjpPN8",
+    "thumbnail": "https://i3.ytimg.com/vi/BSLZPmjpPN8/hqdefault.jpg",
+    "blurb": "Gameranx on why Dawn of War IV is a PC RTS worth the long wait.",
+    "published_at": "2026-12-02T20:18:25+00:00"
+   },
+   {
+    "channel": "I Dream of Indie Games",
+    "title": "Thief: The Dark Project Remastered Review - A 3D Stealth Legend Returns",
+    "url": "https://www.youtube.com/watch?v=aNGoVLJksbM",
+    "thumbnail": "https://i2.ytimg.com/vi/aNGoVLJksbM/hqdefault.jpg",
+    "blurb": "Is Nightdive's take on the stealth pioneer worth sneaking through in 2026? A video review.",
+    "published_at": "2026-12-02T14:00:37+00:00"
+   },
+   {
+    "channel": "gameranx",
+    "title": "10 Weird Gaming Stories of November 2026",
+    "url": "https://www.youtube.com/watch?v=DHriysrlJeM",
+    "thumbnail": "https://i1.ytimg.com/vi/DHriysrlJeM/hqdefault.jpg",
+    "blurb": "November's oddest gaming stories, from AI and game ownership to, inevitably, GTA 6.",
+    "published_at": "2026-12-01T18:15:28+00:00"
+   },
+   {
+    "channel": "I Dream of Indie Games",
+    "title": "Edge of Memories Review - Wishing I Could Forget This Action RPG",
+    "url": "https://www.youtube.com/watch?v=J-u1eYULylU",
+    "thumbnail": "https://i3.ytimg.com/vi/J-u1eYULylU/hqdefault.jpg",
+    "blurb": "Wonky combat, bugs and glitches: how NACON's would-be epic JRPG falls flat.",
+    "published_at": "2026-12-01T09:00:25+00:00"
+   }
+  ],
+  "news": [
+   {
+    "headline": "Take-Two pulls 11 unofficial GTA 6 PC ports off GitHub",
+    "summary": "Take-Two filed DMCA takedowns against unofficial efforts to port GTA 6 to PC, citing fears about leaked console binaries, Rock Paper Shotgun reports.",
+    "url": "https://www.rockpapershotgun.com/11-unofficial-gta-6-pc-porting-efforts-taken-off-the-streets-after-take-two-launch-copyright-raid-on-github-citing-fears-about-leaked-console-binaries",
+    "source": "Rock Paper Shotgun"
+   },
+   {
+    "headline": "Paradox offers Swedish staff voluntary severance",
+    "summary": "The Crusader Kings publisher is offering Swedish employees a voluntary severance program, which Rock Paper Shotgun describes as quiet layoffs despite seemingly healthy margins.",
+    "url": "https://www.rockpapershotgun.com/despite-seemingly-healthy-margins-crusader-kings-pub-paradox-are-trying-out-quiet-layoffs-by-offering-swedish-staff-a-voluntary-severance-program",
+    "source": "Rock Paper Shotgun"
+   },
+   {
+    "headline": "Fortnite anti-cheat now works on Linux, Epic jabs at Valve",
+    "summary": "Epic has Fortnite's anti-cheat running on Linux, though tournaments remain off-limits there, and took a passive-aggressive swipe at Valve over SteamOS, PC Gamer reports.",
+    "url": "https://www.pcgamer.com/software/linux/epic-gets-fortnites-anti-cheat-working-on-linux-but-gets-passive-aggressive-with-valve-over-steamos/",
+    "source": "PC Gamer"
+   },
+   {
+    "headline": "State of Decay 3 gets an early access release date",
+    "summary": "Six years after its reveal and following developer Undead Labs' split from Xbox, State of Decay 3 now has an early access release date, PC Gamer reports.",
+    "url": "https://www.pcgamer.com/games/survival-crafting/6-years-and-1-xbox-divorce-later-state-of-decay-3-has-an-early-access-release-date/",
+    "source": "PC Gamer"
+   },
+   {
+    "headline": "Xbox reportedly finds a buyer for Arkane, saving Marvel's Blade",
+    "summary": "Xbox has reportedly found a buyer for Arkane, a deal that would let the studio finish its Marvel's Blade game, according to PC Gamer.",
+    "url": "https://www.pcgamer.com/games/sim/xbox-has-reportedly-found-a-buyer-for-arkane-allowing-it-to-finish-blade/",
+    "source": "PC Gamer"
+   },
+   {
+    "headline": "Twitch CEO Dan Clancy steps down",
+    "summary": "Clancy says he will keep streaming on Twitch while exploring the role technology plays in society and how people connect, PC Gamer reports.",
+    "url": "https://www.pcgamer.com/hardware/streaming/twitch-ceo-dan-clancy-is-stepping-down/",
+    "source": "PC Gamer"
+   }
+  ]
+ },
+ "deals": {
+  "checked_at": "2026-12-01T06:05:40.539597+00:00",
+  "featured": [
+   {
+    "game": "Sid Meier's Civilization V",
+    "shop": "WinGameStore",
+    "price": 1.83,
+    "regular": 27.54,
+    "currency": "EUR",
+    "cut": 93,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Overwhelmingly Positive",
+    "metascore": 90,
+    "url": "https://isthereanydeal.com/game/sid-meiers-civilization-v/",
+    "pick": "popular",
+    "tags": [
+     "Turn-Based Strategy",
+     "Strategy",
+     "Turn-Based",
+     "Multiplayer",
+     "Historical"
+    ],
+    "headline": "Civilization V drops to a record €1.83: Strong Buy",
+    "body": "Sid Meier's Civilization V, a historical turn-based strategy game with multiplayer, costs €1.83 at WinGameStore. That is 93 percent off its regular €27.54 and the lowest price ever recorded. Steam users rate it Overwhelmingly Positive, and it holds a Metascore of 90.\n\nA top-tier rating, a near-total discount and a record-low price earn it a Strong Buy. It suits strategy players who have never owned it, and anyone who wants a turn-based game to play solo or with friends. Series fans can also note Civilization IV at a record €1.28 from the same shop, rated Very Positive with a Metascore of 94.",
+    "verdict": "strong_buy"
+   },
+   {
+    "game": "Kathy Rain",
+    "shop": "GOG",
+    "price": 0.99,
+    "regular": 9.99,
+    "currency": "EUR",
+    "cut": 90,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": 77,
+    "url": "https://isthereanydeal.com/game/kathy-rain/",
+    "pick": "hidden",
+    "tags": [
+     "Point & Click",
+     "Adventure",
+     "Pixel Graphics",
+     "Female Protagonist",
+     "Mystery"
+    ],
+    "headline": "Kathy Rain falls under a euro at a record low: Strong Buy",
+    "body": "Kathy Rain is a lesser-known point-and-click mystery adventure with pixel graphics and a female protagonist. GOG sells it for €0.99, 90 percent off its regular €9.99 and the lowest price on record. Steam users rate it Very Positive, and critics gave it a Metascore of 77.\n\nA well-reviewed adventure at a record low for under a euro rates a Strong Buy. It suits players who like classic point-and-click games and detective mysteries. Point-and-click fans can pair it with Orwell: Keeping an Eye On You, also at a record low on GOG for €1.79.",
+    "verdict": "strong_buy"
+   }
+  ],
+  "more": [
+   {
+    "game": "Borderlands 2",
+    "shop": "WinGameStore",
+    "price": 1.74,
+    "regular": 18.36,
+    "currency": "EUR",
+    "cut": 91,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": 89,
+    "url": "https://isthereanydeal.com/game/borderlands-2/",
+    "pick": "popular",
+    "tags": [
+     "Loot",
+     "Shooter",
+     "Action",
+     "Multiplayer",
+     "Co-op"
+    ],
+    "advice": "Record-low €1.74, 91 percent off; Very Positive co-op loot shooter with Metascore 89. Strong Buy.",
+    "verdict": "strong_buy"
+   },
+   {
+    "game": "Legacy of Kain™ Soul Reaver 1&2 Remastered",
+    "shop": "WinGameStore",
+    "price": 5.5,
+    "regular": 27.54,
+    "currency": "EUR",
+    "cut": 80,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": 76,
+    "url": "https://isthereanydeal.com/game/legacy-of-kain-soul-reaver-1-and-2-remastered/",
+    "pick": "hidden",
+    "tags": [
+     "Action",
+     "Adventure",
+     "Dark Fantasy",
+     "Third Person",
+     "Action-Adventure"
+    ],
+    "advice": "Lesser-known dark fantasy remaster at a record €5.50, 80 percent off, Very Positive. Strong Buy.",
+    "verdict": "strong_buy"
+   },
+   {
+    "game": "Aliens: Dark Descent",
+    "shop": "GamesPlanet US",
+    "price": 9.52,
+    "regular": 36.72,
+    "currency": "EUR",
+    "cut": 74,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": 75,
+    "url": "https://isthereanydeal.com/game/aliens-dark-descent/",
+    "pick": "genre",
+    "genre": "Horror",
+    "tags": [
+     "Strategy",
+     "Tactical",
+     "Action",
+     "RTS",
+     "Real Time Tactics"
+    ],
+    "advice": "Real-time tactics pick for horror fans, record €9.52, 74 percent off, Very Positive. Rates a Buy.",
+    "verdict": "buy"
+   },
+   {
+    "game": "Shadow of the Tomb Raider - Definitive Edition",
+    "shop": "WinGameStore",
+    "price": 2.93,
+    "regular": 36.36,
+    "currency": "EUR",
+    "cut": 92,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": null,
+    "url": "https://isthereanydeal.com/game/shadow-of-the-tomb-raider-definitive-edition/",
+    "pick": "popular",
+    "tags": [
+     "Adventure",
+     "Action",
+     "Female Protagonist",
+     "Singleplayer",
+     "Open World"
+    ],
+    "advice": "92 percent off to a record €2.93, Very Positive open-world adventure. Strong Buy.",
+    "verdict": "strong_buy"
+   },
+   {
+    "game": "Brigador: Up-Armored Edition",
+    "shop": "GOG",
+    "price": 5.19,
+    "regular": 19.99,
+    "currency": "EUR",
+    "cut": 74,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": null,
+    "url": "https://isthereanydeal.com/game/brigador-up-armored-edition/",
+    "pick": "hidden",
+    "tags": [
+     "Action",
+     "Twin Stick Shooter",
+     "Mechs",
+     "Top-Down Shooter",
+     "Difficult"
+    ],
+    "advice": "Lesser-known, difficult mech shooter at a record €5.19 on GOG, Very Positive. Strong Buy.",
+    "verdict": "strong_buy"
+   },
+   {
+    "game": "Terra Nova: Strike Force Centauri",
+    "shop": "GOG",
+    "price": 0.55,
+    "regular": 5.45,
+    "currency": "EUR",
+    "cut": 90,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": null,
+    "url": "https://isthereanydeal.com/game/terra-nova-strike-force-centauri/",
+    "pick": "genre",
+    "genre": "FMV",
+    "tags": [
+     "Simulation",
+     "Action",
+     "Mechs",
+     "Sci-fi",
+     "FMV"
+    ],
+    "advice": "FMV mech sim at a record €0.55, 90 percent off, Very Positive. Strong Buy for genre fans.",
+    "verdict": "strong_buy"
+   },
+   {
+    "game": "A Plague Tale: Innocence",
+    "shop": "GamesPlanet US",
+    "price": 3.3,
+    "regular": 36.72,
+    "currency": "EUR",
+    "cut": 91,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": 81,
+    "url": "https://isthereanydeal.com/game/a-plague-tale-innocence/",
+    "pick": "popular",
+    "tags": [
+     "Story Rich",
+     "Adventure",
+     "Stealth",
+     "Medieval",
+     "Female Protagonist"
+    ],
+    "advice": "Story-rich stealth adventure at a record €3.30, 91 percent off, Metascore 81. Strong Buy.",
+    "verdict": "strong_buy"
+   },
+   {
+    "game": "Rise of the Tomb Raider™ 20 Year Celebration",
+    "shop": "WinGameStore",
+    "price": 2.29,
+    "regular": 27.54,
+    "currency": "EUR",
+    "cut": 92,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": null,
+    "url": "https://isthereanydeal.com/game/rise-of-the-tomb-raider-20-year-celebration/",
+    "pick": "popular",
+    "tags": [
+     "Adventure",
+     "Action",
+     "Female Protagonist",
+     "Singleplayer",
+     "Third Person"
+    ],
+    "advice": "92 percent off to a record €2.29, Very Positive action-adventure. Strong Buy.",
+    "verdict": "strong_buy"
+   },
+   {
+    "game": "Orwell: Keeping an Eye On You",
+    "shop": "GOG",
+    "price": 1.79,
+    "regular": 9.09,
+    "currency": "EUR",
+    "cut": 80,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": 77,
+    "url": "https://isthereanydeal.com/game/orwell-keeping-an-eye-on-you/",
+    "pick": "genre",
+    "genre": "Point & Click",
+    "tags": [
+     "Espionage",
+     "Investigation",
+     "Simulation",
+     "Choices Matter",
+     "Political Sim"
+    ],
+    "advice": "Point-and-click pick at a record €1.79, 80 percent off, Metascore 77. Strong Buy.",
+    "verdict": "strong_buy"
+   },
+   {
+    "game": "Sid Meier's Civilization IV",
+    "shop": "WinGameStore",
+    "price": 1.28,
+    "regular": 18.36,
+    "currency": "EUR",
+    "cut": 93,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": 94,
+    "url": "https://isthereanydeal.com/game/sid-meiers-civilization-iv/",
+    "pick": "popular",
+    "tags": [
+     "Strategy",
+     "Turn-Based Strategy",
+     "Turn-Based",
+     "4X",
+     "Historical"
+    ],
+    "advice": "Metascore 94 4X classic at a record €1.28, 93 percent off. Strong Buy.",
+    "verdict": "strong_buy"
+   },
+   {
+    "game": "The Vanishing of Ethan Carter",
+    "shop": "WinGameStore",
+    "price": 1.83,
+    "regular": 18.36,
+    "currency": "EUR",
+    "cut": 90,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": 82,
+    "url": "https://isthereanydeal.com/game/the-vanishing-of-ethan-carter/",
+    "pick": "popular",
+    "tags": [
+     "Mystery",
+     "Atmospheric",
+     "Detective",
+     "Walking Simulator",
+     "Exploration"
+    ],
+    "advice": "Atmospheric detective mystery at a record €1.83, 90 percent off, Metascore 82. Strong Buy.",
+    "verdict": "strong_buy"
+   },
+   {
+    "game": "Blue Prince",
+    "shop": "Zapagames",
+    "price": 13.64,
+    "regular": 29.99,
+    "currency": "EUR",
+    "cut": 55,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": 92,
+    "url": "https://isthereanydeal.com/game/blue-prince/",
+    "pick": "genre",
+    "genre": "Roguelike",
+    "tags": [
+     "Puzzle",
+     "Mystery",
+     "Exploration",
+     "Investigation",
+     "Roguelite"
+    ],
+    "advice": "Metascore 92 roguelite puzzler at a record €13.64, but only 55 percent off. Rates a Buy.",
+    "verdict": "buy"
+   },
+   {
+    "game": "Ghost of Tsushima DIRECTOR'S CUT",
+    "shop": "WinGameStore",
+    "price": 24.69,
+    "regular": 55.08,
+    "currency": "EUR",
+    "cut": 55,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": 89,
+    "url": "https://isthereanydeal.com/game/ghost-of-tsushima-directors-cut/",
+    "pick": "popular",
+    "tags": [
+     "Open World",
+     "Action",
+     "Story Rich",
+     "Singleplayer",
+     "Adventure"
+    ],
+    "advice": "Record €24.69 for a Metascore 89 open-world game, though the cut is 55 percent. Rates a Buy.",
+    "verdict": "buy"
+   },
+   {
+    "game": "Immortal Redneck",
+    "shop": "MacGameStore",
+    "price": 1.82,
+    "regular": 18.32,
+    "currency": "EUR",
+    "cut": 90,
+    "lowest_ever": true,
+    "expires": null,
+    "steam_rating": "Very Positive",
+    "metascore": 70,
+    "url": "https://isthereanydeal.com/game/immortal-redneck/",
+    "pick": "hidden",
+    "tags": [
+     "Boomer Shooter",
+     "FPS",
+     "Action Roguelike",
+     "Fast-Paced",
+     "Roguelite"
+    ],
+    "advice": "Roguelite boomer shooter at a record €1.82, 90 percent off; Metascore 70 tempers it. Rates a Buy.",
+    "verdict": "buy"
+   },
+   {
+    "game": "Middle-earth: Shadow of War",
+    "shop": "Humble Store",
+    "price": 2,
+    "regular": 39.99,
+    "currency": "EUR",
+    "cut": 95,
+    "lowest_ever": true,
+    "expires": "2026-12-03T19:00:00+01:00",
+    "steam_rating": "Very Positive",
+    "metascore": 75,
+    "url": "https://isthereanydeal.com/game/middle-earth-shadow-of-war/",
+    "pick": "popular",
+    "tags": [
+     "Open World",
+     "Action",
+     "RPG",
+     "Singleplayer",
+     "Fantasy"
+    ],
+    "advice": "95 percent off to a record €2 until December 3, 19:00 CET; Very Positive. Strong Buy.",
+    "verdict": "strong_buy"
+   }
+  ],
+  "source": "itad",
+  "shelves": [
+   {
+    "pool": "popular",
+    "name": "Popular",
+    "deals": [
+     {
+      "game": "The Witcher: Enhanced Edition Director's Cut",
+      "shop": "GOG",
+      "price": 1.19,
+      "regular": 7.99,
+      "currency": "EUR",
+      "cut": 85,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/the-witcher-enhanced-edition-directors-cut/",
+      "tags": [
+       "RPG",
+       "Fantasy",
+       "Story Rich",
+       "Singleplayer",
+       "Choices Matter"
+      ]
+     },
+     {
+      "game": "Metro Exodus",
+      "shop": "GOG",
+      "price": 2.99,
+      "regular": 29.99,
+      "currency": "EUR",
+      "cut": 90,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 82,
+      "url": "https://isthereanydeal.com/game/metro-exodus/",
+      "tags": [
+       "Post-apocalyptic",
+       "FPS",
+       "Singleplayer",
+       "Story Rich",
+       "Open World"
+      ]
+     },
+     {
+      "game": "Outlast",
+      "shop": "GreenManGaming",
+      "price": 1.48,
+      "regular": 14.79,
+      "currency": "EUR",
+      "cut": 90,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Overwhelmingly Positive",
+      "metascore": 80,
+      "url": "https://isthereanydeal.com/game/outlast/",
+      "tags": [
+       "Horror",
+       "First-Person",
+       "Survival Horror",
+       "Atmospheric",
+       "Psychological Horror"
+      ]
+     },
+     {
+      "game": "Don't Starve",
+      "shop": "GOG",
+      "price": 2.05,
+      "regular": 8.19,
+      "currency": "EUR",
+      "cut": 75,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Overwhelmingly Positive",
+      "metascore": 79,
+      "url": "https://isthereanydeal.com/game/don-t-starve/",
+      "tags": [
+       "Survival",
+       "Open World Survival Craft",
+       "Crafting",
+       "Adventure",
+       "Indie"
+      ]
+     },
+     {
+      "game": "Noita",
+      "shop": "GOG",
+      "price": 7.59,
+      "regular": 18.99,
+      "currency": "EUR",
+      "cut": 60,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Overwhelmingly Positive",
+      "metascore": 76,
+      "url": "https://isthereanydeal.com/game/noita/",
+      "tags": [
+       "Physics",
+       "Roguelike",
+       "Difficult",
+       "Pixel Graphics",
+       "Dungeon Crawler"
+      ]
+     },
+     {
+      "game": "Red Dead Redemption",
+      "shop": "Microsoft Store",
+      "price": 19.99,
+      "regular": 49.99,
+      "currency": "EUR",
+      "cut": 60,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/red-dead-redemption/",
+      "tags": [
+       "Open World",
+       "Western",
+       "Story Rich",
+       "Singleplayer",
+       "Action"
+      ]
+     },
+     {
+      "game": "V Rising",
+      "shop": "AllYouPlay",
+      "price": 6.39,
+      "regular": 34.99,
+      "currency": "EUR",
+      "cut": 82,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 83,
+      "url": "https://isthereanydeal.com/game/v-rising/",
+      "tags": [
+       "Survival",
+       "Open World",
+       "Base Building",
+       "Vampires",
+       "Multiplayer"
+      ]
+     }
+    ]
+   },
+   {
+    "pool": "hidden",
+    "name": "Hidden gems",
+    "deals": [
+     {
+      "game": "Midnight Fight Express",
+      "shop": "AllYouPlay",
+      "price": 7.9,
+      "regular": 19.99,
+      "currency": "EUR",
+      "cut": 60,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 76,
+      "url": "https://isthereanydeal.com/game/midnight-fight-express/",
+      "tags": [
+       "Action",
+       "Beat 'em up",
+       "Fighting",
+       "3D",
+       "Isometric"
+      ]
+     },
+     {
+      "game": "Lethal League Blaze",
+      "shop": "Humble Store",
+      "price": 9.99,
+      "regular": 19.99,
+      "currency": "EUR",
+      "cut": 50,
+      "lowest_ever": true,
+      "expires": "2026-12-03T19:00:00+01:00",
+      "steam_rating": "Overwhelmingly Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/lethal-league-blaze/",
+      "tags": [
+       "Action",
+       "Indie",
+       "2D Fighter",
+       "Great Soundtrack",
+       "Sports"
+      ]
+     },
+     {
+      "game": "Lacuna - A Sci-Fi Noir Adventure",
+      "shop": "GOG",
+      "price": 1.59,
+      "regular": 15.99,
+      "currency": "EUR",
+      "cut": 90,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 86,
+      "url": "https://isthereanydeal.com/game/lacuna-a-sci-fi-noir-adventure/",
+      "tags": [
+       "Pixel Graphics",
+       "Detective",
+       "Noir",
+       "Interactive Fiction",
+       "Multiple Endings"
+      ]
+     },
+     {
+      "game": "Turok",
+      "shop": "IndieGala Store",
+      "price": 2.39,
+      "regular": 19.99,
+      "currency": "EUR",
+      "cut": 88,
+      "lowest_ever": true,
+      "expires": "2026-12-05T00:59:00+01:00",
+      "steam_rating": "Very Positive",
+      "metascore": 65,
+      "url": "https://isthereanydeal.com/game/turok/",
+      "tags": [
+       "Action",
+       "Dinosaurs",
+       "FPS",
+       "Adventure",
+       "Classic"
+      ]
+     },
+     {
+      "game": "Suikoden I&II HD Remaster Gate Rune and Dunan Unification Wars",
+      "shop": "IndieGala Store",
+      "price": 18.39,
+      "regular": 49.99,
+      "currency": "EUR",
+      "cut": 63,
+      "lowest_ever": true,
+      "expires": "2026-12-05T00:59:00+01:00",
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/suikoden-i-and-ii-hd-remaster-gate-rune-and-dunan-unification-wars/",
+      "tags": [
+       "RPG",
+       "JRPG",
+       "Pixel Graphics",
+       "2D",
+       "Story Rich"
+      ]
+     },
+     {
+      "game": "Rollerdrome",
+      "shop": "GamesPlanet US",
+      "price": 6.57,
+      "regular": 27.54,
+      "currency": "EUR",
+      "cut": 76,
+      "lowest_ever": false,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 81,
+      "url": "https://isthereanydeal.com/game/rollerdrome/",
+      "tags": [
+       "Action",
+       "Sports",
+       "Shooter",
+       "Arena Shooter",
+       "Third-Person Shooter"
+      ]
+     }
+    ]
+   },
+   {
+    "pool": "genre:Horror",
+    "name": "Horror",
+    "deals": [
+     {
+      "game": "INDIKA",
+      "shop": "GamesPlanet US",
+      "price": 5.64,
+      "regular": 22.95,
+      "currency": "EUR",
+      "cut": 75,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 80,
+      "url": "https://isthereanydeal.com/game/indika/",
+      "tags": [
+       "Surreal",
+       "Puzzle",
+       "Story Rich",
+       "Horror",
+       "Third Person"
+      ]
+     },
+     {
+      "game": "Routine",
+      "shop": "Zapagames",
+      "price": 12.48,
+      "regular": 24.99,
+      "currency": "EUR",
+      "cut": 50,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 79,
+      "url": "https://isthereanydeal.com/game/routine/",
+      "tags": [
+       "Sci-fi",
+       "Singleplayer",
+       "Psychological Horror",
+       "Atmospheric",
+       "Cinematic"
+      ]
+     },
+     {
+      "game": "System Shock",
+      "shop": "GOG",
+      "price": 11.99,
+      "regular": 39.99,
+      "currency": "EUR",
+      "cut": 70,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 78,
+      "url": "https://isthereanydeal.com/game/system-shock/",
+      "tags": [
+       "Action",
+       "Immersive Sim",
+       "Cyberpunk",
+       "Sci-fi",
+       "Adventure"
+      ]
+     },
+     {
+      "game": "1000xRESIST",
+      "shop": "Steam",
+      "price": 9.75,
+      "regular": 19.5,
+      "currency": "EUR",
+      "cut": 50,
+      "lowest_ever": true,
+      "expires": "2026-12-05T19:00:00+01:00",
+      "steam_rating": "Overwhelmingly Positive",
+      "metascore": 86,
+      "url": "https://store.steampowered.com/app/1675830/",
+      "tags": [
+       "Female Protagonist",
+       "Thriller",
+       "Futuristic",
+       "Post-apocalyptic",
+       "3D"
+      ]
+     },
+     {
+      "game": "Lara Croft GO",
+      "shop": "GOG",
+      "price": 1.49,
+      "regular": 9.99,
+      "currency": "EUR",
+      "cut": 85,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/lara-croft-go/",
+      "tags": [
+       "Puzzle",
+       "Adventure",
+       "Female Protagonist",
+       "Turn-Based",
+       "Singleplayer"
+      ]
+     },
+     {
+      "game": "SONIC X SHADOW GENERATIONS",
+      "shop": "GamesPlanet US",
+      "price": 11.01,
+      "regular": 45.9,
+      "currency": "EUR",
+      "cut": 76,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Overwhelmingly Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/sonic-x-shadow-generations/",
+      "tags": [
+       "Action",
+       "3D Platformer",
+       "Fast-Paced",
+       "Great Soundtrack",
+       "Platformer"
+      ]
+     },
+     {
+      "game": "HIVESWAP: ACT 1",
+      "shop": "Steam",
+      "price": 0.97,
+      "regular": 6.49,
+      "currency": "EUR",
+      "cut": 85,
+      "lowest_ever": true,
+      "expires": "2026-12-03T19:00:00+01:00",
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://store.steampowered.com/app/623940/",
+      "tags": [
+       "Adventure",
+       "Point & Click",
+       "Great Soundtrack",
+       "RPG",
+       "Indie"
+      ]
+     },
+     {
+      "game": "Lorelei and the Laser Eyes",
+      "shop": "GreenManGaming",
+      "price": 9.2,
+      "regular": 22.99,
+      "currency": "EUR",
+      "cut": 60,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 88,
+      "url": "https://isthereanydeal.com/game/lorelei-and-the-laser-eyes/",
+      "tags": [
+       "Puzzle",
+       "Adventure",
+       "Exploration",
+       "Horror",
+       "Mystery"
+      ]
+     }
+    ]
+   },
+   {
+    "pool": "genre:FMV",
+    "name": "FMV",
+    "deals": [
+     {
+      "game": "Titanic: Adventure Out of Time",
+      "shop": "GOG",
+      "price": 0.55,
+      "regular": 5.45,
+      "currency": "EUR",
+      "cut": 90,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/titanic-adventure-out-of-time/",
+      "tags": [
+       "Adventure",
+       "Casual",
+       "Simulation",
+       "Point & Click",
+       "FMV"
+      ]
+     },
+     {
+      "game": "恋爱从离别开始",
+      "shop": "Steam",
+      "price": 7.73,
+      "regular": 15.79,
+      "currency": "EUR",
+      "cut": 51,
+      "lowest_ever": true,
+      "expires": "2026-12-11T18:00:00+01:00",
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://store.steampowered.com/app/3652650/",
+      "tags": [
+       "Dating Sim",
+       "FMV",
+       "Multiple Endings",
+       "Romance",
+       "Visual Novel"
+      ]
+     },
+     {
+      "game": "Tex Murphy: Under a Killing Moon",
+      "shop": "Steam",
+      "price": 0.99,
+      "regular": 9.99,
+      "currency": "EUR",
+      "cut": 90,
+      "lowest_ever": true,
+      "expires": "2026-12-07T19:00:00+01:00",
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://store.steampowered.com/app/302350/",
+      "tags": [
+       "Adventure",
+       "FMV",
+       "Noir",
+       "Point & Click",
+       "Detective"
+      ]
+     },
+     {
+      "game": "Starship Troopers: Ultimate Bug War!",
+      "shop": "GOG",
+      "price": 12.49,
+      "regular": 24.99,
+      "currency": "EUR",
+      "cut": 50,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 73,
+      "url": "https://isthereanydeal.com/game/starship-troopers-ultimate-bug-war/",
+      "tags": [
+       "Boomer Shooter",
+       "FMV",
+       "Sci-fi",
+       "Singleplayer",
+       "War"
+      ]
+     },
+     {
+      "game": "Attentat 1942",
+      "shop": "GOG",
+      "price": 0.69,
+      "regular": 8.99,
+      "currency": "EUR",
+      "cut": 92,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 76,
+      "url": "https://isthereanydeal.com/game/attentat-1942/",
+      "tags": [
+       "Historical",
+       "Cinematic",
+       "World War II",
+       "Story Rich",
+       "FMV"
+      ]
+     },
+     {
+      "game": "Svoboda 1945: Liberation",
+      "shop": "GOG",
+      "price": 1.95,
+      "regular": 13.99,
+      "currency": "EUR",
+      "cut": 86,
+      "lowest_ever": false,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/svoboda-1945-liberation/",
+      "tags": [
+       "Singleplayer",
+       "Visual Novel",
+       "Emotional",
+       "Adventure",
+       "Historical"
+      ]
+     }
+    ]
+   },
+   {
+    "pool": "genre:Point & Click",
+    "name": "Point & Click",
+    "deals": [
+     {
+      "game": "Citizen Sleeper",
+      "shop": "GOG",
+      "price": 5.05,
+      "regular": 16.79,
+      "currency": "EUR",
+      "cut": 70,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 82,
+      "url": "https://isthereanydeal.com/game/citizen-sleeper/",
+      "tags": [
+       "RPG",
+       "Story Rich",
+       "Dice",
+       "Cyberpunk",
+       "Sci-fi"
+      ]
+     },
+     {
+      "game": "Pentiment",
+      "shop": "Microsoft Store",
+      "price": 4.99,
+      "regular": 19.99,
+      "currency": "EUR",
+      "cut": 75,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Overwhelmingly Positive",
+      "metascore": 88,
+      "url": "https://isthereanydeal.com/game/pentiment/",
+      "tags": [
+       "Historical",
+       "Story Rich",
+       "Investigation",
+       "Adventure",
+       "Interactive Fiction"
+      ]
+     },
+     {
+      "game": "Deponia - The Complete Journey",
+      "shop": "MacGameStore",
+      "price": 1.09,
+      "regular": 27.54,
+      "currency": "EUR",
+      "cut": 96,
+      "lowest_ever": false,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/deponia-the-complete-journey/",
+      "tags": [
+       "Adventure",
+       "Point & Click",
+       "Comedy",
+       "Puzzle",
+       "Singleplayer"
+      ]
+     },
+     {
+      "game": "Paradise Killer",
+      "shop": "GOG",
+      "price": 4.19,
+      "regular": 16.79,
+      "currency": "EUR",
+      "cut": 75,
+      "lowest_ever": false,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 81,
+      "url": "https://isthereanydeal.com/game/paradise-killer/",
+      "tags": [
+       "Story Rich",
+       "Investigation",
+       "Open World",
+       "Female Protagonist",
+       "Exploration"
+      ]
+     },
+     {
+      "game": "Do Not Feed the Monkeys",
+      "shop": "MacGameStore",
+      "price": 1.09,
+      "regular": 11.01,
+      "currency": "EUR",
+      "cut": 90,
+      "lowest_ever": false,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/do-not-feed-the-monkeys/",
+      "tags": [
+       "Point & Click",
+       "Political Sim",
+       "Management",
+       "Dark Humor",
+       "Choices Matter"
+      ]
+     },
+     {
+      "game": "Hypnospace Outlaw",
+      "shop": "GOG",
+      "price": 4.19,
+      "regular": 16.79,
+      "currency": "EUR",
+      "cut": 75,
+      "lowest_ever": false,
+      "expires": null,
+      "steam_rating": "Overwhelmingly Positive",
+      "metascore": 83,
+      "url": "https://isthereanydeal.com/game/hypnospace-outlaw/",
+      "tags": [
+       "1990's",
+       "Simulation",
+       "Point & Click",
+       "Surreal",
+       "Retro"
+      ]
+     },
+     {
+      "game": "Stories Untold",
+      "shop": "GamesPlanet UK",
+      "price": 0.84,
+      "regular": 8.38,
+      "currency": "EUR",
+      "cut": 90,
+      "lowest_ever": false,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 81,
+      "url": "https://isthereanydeal.com/game/stories-untold/",
+      "tags": [
+       "Horror",
+       "Adventure",
+       "Text-Based",
+       "Atmospheric",
+       "Indie"
+      ]
+     }
+    ]
+   },
+   {
+    "pool": "genre:Roguelike",
+    "name": "Roguelike",
+    "deals": [
+     {
+      "game": "Rogue Legacy",
+      "shop": "Humble Store",
+      "price": 1.15,
+      "regular": 11.5,
+      "currency": "EUR",
+      "cut": 90,
+      "lowest_ever": true,
+      "expires": "2026-12-03T19:00:00+01:00",
+      "steam_rating": "Very Positive",
+      "metascore": 85,
+      "url": "https://isthereanydeal.com/game/rogue-legacy/",
+      "tags": [
+       "Platformer",
+       "Roguelike",
+       "Indie",
+       "Action Roguelike",
+       "Action"
+      ]
+     },
+     {
+      "game": "Invisible, Inc.",
+      "shop": "GOG",
+      "price": 4.99,
+      "regular": 19.99,
+      "currency": "EUR",
+      "cut": 75,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 82,
+      "url": "https://isthereanydeal.com/game/invisible-inc/",
+      "tags": [
+       "Cyberpunk",
+       "Turn-Based Tactics",
+       "Difficult",
+       "Isometric",
+       "Strategy"
+      ]
+     },
+     {
+      "game": "The Wandering Village",
+      "shop": "Steam",
+      "price": 14.99,
+      "regular": 29.99,
+      "currency": "EUR",
+      "cut": 50,
+      "lowest_ever": true,
+      "expires": "2026-12-05T17:00:00+01:00",
+      "steam_rating": "Very Positive",
+      "metascore": 75,
+      "url": "https://store.steampowered.com/app/1121640/",
+      "tags": [
+       "City Builder",
+       "Simulation",
+       "Management",
+       "Post-apocalyptic",
+       "Colony Sim"
+      ]
+     },
+     {
+      "game": "Crying Suns",
+      "shop": "Dreamgame",
+      "price": 4.2,
+      "regular": 20.99,
+      "currency": "EUR",
+      "cut": 80,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 75,
+      "url": "https://isthereanydeal.com/game/crying-suns/",
+      "tags": [
+       "Strategy",
+       "Space",
+       "Pixel Graphics",
+       "Indie",
+       "Roguelite"
+      ]
+     },
+     {
+      "game": "One Step From Eden",
+      "shop": "AllYouPlay",
+      "price": 4.8,
+      "regular": 19.99,
+      "currency": "EUR",
+      "cut": 76,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": 82,
+      "url": "https://isthereanydeal.com/game/one-step-from-eden/",
+      "tags": [
+       "Action Roguelike",
+       "Roguelite",
+       "Deckbuilding",
+       "Difficult",
+       "Card Battler"
+      ]
+     },
+     {
+      "game": "Kingdom: New Lands",
+      "shop": "GamesPlanet US",
+      "price": 1.32,
+      "regular": 13.76,
+      "currency": "EUR",
+      "cut": 90,
+      "lowest_ever": false,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/kingdom-new-lands/",
+      "tags": [
+       "Tower Defense",
+       "Base Building",
+       "Survival",
+       "Minimalist",
+       "Exploration"
+      ]
+     },
+     {
+      "game": "Hand of Fate",
+      "shop": "MacGameStore",
+      "price": 2.75,
+      "regular": 22.95,
+      "currency": "EUR",
+      "cut": 88,
+      "lowest_ever": false,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/hand-of-fate/",
+      "tags": [
+       "Roguelike Deckbuilder",
+       "Roguelike",
+       "Deckbuilding",
+       "Card Game",
+       "Action Roguelike"
+      ]
+     }
+    ]
+   },
+   {
+    "pool": "genre:Incremental",
+    "name": "Incremental",
+    "deals": [
+     {
+      "game": "Spirit City: Lofi Sessions",
+      "shop": "Steam",
+      "price": 4.71,
+      "regular": 11.79,
+      "currency": "EUR",
+      "cut": 60,
+      "lowest_ever": true,
+      "expires": "2026-12-05T19:00:00+01:00",
+      "steam_rating": "Overwhelmingly Positive",
+      "metascore": 80,
+      "url": "https://store.steampowered.com/app/2113850/",
+      "tags": [
+       "Cozy",
+       "Desktop Companion",
+       "Decorating",
+       "Relaxing",
+       "Organizing"
+      ]
+     },
+     {
+      "game": "Swords & Souls: Neverseen",
+      "shop": "Humble Store",
+      "price": 5.18,
+      "regular": 14.79,
+      "currency": "EUR",
+      "cut": 65,
+      "lowest_ever": true,
+      "expires": "2026-12-03T19:00:00+01:00",
+      "steam_rating": "Very Positive",
+      "metascore": 70,
+      "url": "https://isthereanydeal.com/game/swords-and-souls-neverseen/",
+      "tags": [
+       "Indie",
+       "RPG",
+       "Turn-Based Combat",
+       "Character Customization",
+       "Singleplayer"
+      ]
+     },
+     {
+      "game": "Placid Plastic Duck Simulator",
+      "shop": "Steam",
+      "price": 0.99,
+      "regular": 1.99,
+      "currency": "EUR",
+      "cut": 50,
+      "lowest_ever": true,
+      "expires": "2026-12-10T19:00:00+01:00",
+      "steam_rating": "Overwhelmingly Positive",
+      "metascore": null,
+      "url": "https://store.steampowered.com/app/1999360/",
+      "tags": [
+       "Cute",
+       "Relaxing",
+       "Collectathon",
+       "Physics",
+       "Casual"
+      ]
+     },
+     {
+      "game": "Kyle is Famous: Complete Edition",
+      "shop": "GOG",
+      "price": 4.89,
+      "regular": 9.75,
+      "currency": "EUR",
+      "cut": 50,
+      "lowest_ever": true,
+      "expires": null,
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/kyle-is-famous-complete-edition/",
+      "tags": [
+       "Adventure",
+       "Choose Your Own Adventure",
+       "Interactive Fiction",
+       "Funny",
+       "Multiple Endings"
+      ]
+     },
+     {
+      "game": "SPACEPLAN",
+      "shop": "Humble Store",
+      "price": 0.99,
+      "regular": 2.99,
+      "currency": "EUR",
+      "cut": 67,
+      "lowest_ever": true,
+      "expires": "2026-12-03T19:00:00+01:00",
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://isthereanydeal.com/game/spaceplan/",
+      "tags": [
+       "incremental",
+       "Casual",
+       "Indie",
+       "Space",
+       "Great Soundtrack"
+      ]
+     },
+     {
+      "game": "Final Profit: A Shop RPG",
+      "shop": "Steam",
+      "price": 7.39,
+      "regular": 14.79,
+      "currency": "EUR",
+      "cut": 50,
+      "lowest_ever": true,
+      "expires": "2026-12-10T19:00:00+01:00",
+      "steam_rating": "Overwhelmingly Positive",
+      "metascore": null,
+      "url": "https://store.steampowered.com/app/1705140/",
+      "tags": [
+       "incremental",
+       "RPG",
+       "Capitalism",
+       "Shop Keeper",
+       "Choices Matter"
+      ]
+     },
+     {
+      "game": "Heliopedia",
+      "shop": "Steam",
+      "price": 1.99,
+      "regular": 3.99,
+      "currency": "EUR",
+      "cut": 50,
+      "lowest_ever": true,
+      "expires": "2026-12-05T16:30:00+01:00",
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://store.steampowered.com/app/1740070/",
+      "tags": [
+       "Simulation",
+       "God Game",
+       "Sandbox",
+       "Creature Collector",
+       "Space Sim"
+      ]
+     },
+     {
+      "game": "Sip Fisher",
+      "shop": "Steam",
+      "price": 2.49,
+      "regular": 4.99,
+      "currency": "EUR",
+      "cut": 50,
+      "lowest_ever": true,
+      "expires": "2026-12-05T19:00:00+01:00",
+      "steam_rating": "Very Positive",
+      "metascore": null,
+      "url": "https://store.steampowered.com/app/3680510/",
+      "tags": [
+       "Atmospheric",
+       "Adventure",
+       "Colorful",
+       "Building",
+       "Family Friendly"
+      ]
+     }
+    ]
+   }
+  ],
+  "carried": {
+   "from": "2026-12-01",
+   "ended": 8
+  }
+ },
+ "sources": [
+  {
+   "name": "Hacker News",
+   "ok": true,
+   "count": 30,
+   "ms": 1322,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Ars Technica",
+   "ok": true,
+   "count": 11,
+   "ms": 132,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "TechRadar",
+   "ok": true,
+   "count": 21,
+   "ms": 185,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Tom's Hardware",
+   "ok": true,
+   "count": 50,
+   "ms": 350,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "The Hacker News",
+   "ok": true,
+   "count": 50,
+   "ms": 232,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "BleepingComputer",
+   "ok": true,
+   "count": 15,
+   "ms": 63,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Computational Complexity",
+   "ok": true,
+   "count": 25,
+   "ms": 269,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Shtetl-Optimized",
+   "ok": true,
+   "count": 9,
+   "ms": 60,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Terence Tao",
+   "ok": true,
+   "count": 5,
+   "ms": 241,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Quanta Magazine",
+   "ok": true,
+   "count": 2,
+   "ms": 52,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "MISSIL",
+   "ok": true,
+   "count": 14,
+   "ms": 1257,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "MISSIL Reviews",
+   "ok": true,
+   "count": 20,
+   "ms": 383,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "PC Gamer",
+   "ok": true,
+   "count": 50,
+   "ms": 189,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "PC Gamer Reviews",
+   "ok": true,
+   "count": 20,
+   "ms": 682,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Rock Paper Shotgun",
+   "ok": true,
+   "count": 60,
+   "ms": 148,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "RPS Reviews",
+   "ok": true,
+   "count": 60,
+   "ms": 45,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "I Dream of Indie Games",
+   "ok": true,
+   "count": 20,
+   "ms": 166,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Eurogamer",
+   "ok": true,
+   "count": 58,
+   "ms": 177,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Game Informer",
+   "ok": true,
+   "count": 49,
+   "ms": 179,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "PCGamesN",
+   "ok": true,
+   "count": 0,
+   "ms": 107,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "PCMag (Google News)",
+   "ok": true,
+   "count": 37,
+   "ms": 415,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "gameranx (YouTube)",
+   "ok": true,
+   "count": 15,
+   "ms": 50,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "I Dream of Indie Games (YouTube)",
+   "ok": true,
+   "count": 9,
+   "ms": 13,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Steam new releases",
+   "ok": true,
+   "count": 100,
+   "ms": 469,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Steam coming soon",
+   "ok": true,
+   "count": 100,
+   "ms": 393,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Critic scores (IsThereAnyDeal)",
+   "ok": true,
+   "count": 11,
+   "ms": 3738,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Review scores (outlet pages)",
+   "ok": true,
+   "count": 4,
+   "ms": 66,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Deals",
+   "ok": true,
+   "count": 66,
+   "ms": 0,
+   "error": "not checked today: carried over from Tue 1 Dec 07:05 (8 ended since); next check Fri",
+   "skipped": true
+  },
+  {
+   "name": "TMDB providers",
+   "ok": true,
+   "count": 3,
+   "ms": 159,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "TMDB new on Netflix",
+   "ok": true,
+   "count": 40,
+   "ms": 101,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "TMDB Netflix catalog",
+   "ok": true,
+   "count": 120,
+   "ms": 286,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "TMDB new on SVT Play",
+   "ok": true,
+   "count": 28,
+   "ms": 86,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "TMDB SVT Play catalog",
+   "ok": true,
+   "count": 120,
+   "ms": 292,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "TMDB new on TV4 Play",
+   "ok": true,
+   "count": 23,
+   "ms": 80,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "TMDB TV4 Play catalog",
+   "ok": true,
+   "count": 101,
+   "ms": 301,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "TMDB older but great",
+   "ok": true,
+   "count": 120,
+   "ms": 266,
+   "error": "",
+   "skipped": false
+  },
+  {
+   "name": "Netflix top 10",
+   "ok": true,
+   "count": 20,
+   "ms": 0,
+   "error": "kept the week ending 2026-11-29; a newer list can exist from 2026-12-09",
+   "skipped": true
+  },
+  {
+   "name": "TMDB where to watch",
+   "ok": true,
+   "count": 45,
+   "ms": 2095,
+   "error": "",
+   "skipped": false
+  }
+ ],
+ "editor": {
+  "events": 23,
+  "returned": {
+   "featured": 1,
+   "medium": 3,
+   "briefs": 11
+  },
+  "kept": {
+   "featured": 1,
+   "medium": 3,
+   "briefs": 11
+  },
+  "briefs_added": 0
+ },
+ "discovery": {
+  "depth": "normal",
+  "filtering": true,
+  "searches": 6,
+  "fetches": 0,
+  "usd": 0.296423,
+  "queries": [
+   "open source release announced December 2026",
+   "Lean formalization AI proof December 2026",
+   "AI model release December 2 2026",
+   "GPU announcement December 2026",
+   "proof claimed complexity theory December 2026",
+   "Steam PC game launch reviews December 2026"
+  ],
+  "kept": [
+   "https://fourweekmba.com/ai-claude-paper-claims-to-settle-the-invariant-subspace-problem/",
+   "https://gpuopen.com/learn/amd-directx12-agility-sdk-december-2026/"
+  ],
+  "dropped": []
+ },
+ "screen": {
+  "region": "SE",
+  "checked_at": "2026-12-03T06:05:40.439916+00:00",
+  "tmdb": true,
+  "services": [
+   {
+    "name": "Netflix",
+    "types": [
+     "flatrate"
+    ]
+   },
+   {
+    "name": "SVT Play",
+    "types": [
+     "free",
+     "ads",
+     "flatrate"
+    ]
+   },
+   {
+    "name": "TV4 Play",
+    "types": [
+     "ads",
+     "free"
+    ]
+   }
+  ],
+  "new": [
+   {
+    "service": "Netflix",
+    "titles": [
+     {
+      "key": "movie:333339",
+      "id": 333339,
+      "kind": "movie",
+      "title": "Ready Player One",
+      "year": 2018,
+      "date": "2018-03-28",
+      "overview": "When the creator of a popular video game system dies, a virtual contest is created to compete for his fortune.",
+      "poster": "https://image.tmdb.org/t/p/w342/pU1ULUq8D3iRxl1fdX2lZIzdHuI.jpg",
+      "rating": 7.6,
+      "votes": 17677,
+      "genres": [
+       "Adventure",
+       "Action",
+       "Science Fiction"
+      ],
+      "url": "https://www.themoviedb.org/movie/333339-ready-player-one/watch?locale=SE",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "flag": "added",
+      "flag_date": "2026-12-03"
+     },
+     {
+      "key": "movie:49047",
+      "id": 49047,
+      "kind": "movie",
+      "title": "Gravity",
+      "year": 2013,
+      "date": "2013-10-03",
+      "overview": "Dr Ryan Stone, an engineer on her first space mission, and Matt Kowalski, an astronaut on his final expedition, have to survive in space after they are hit by debris while spacewalking.",
+      "poster": "https://image.tmdb.org/t/p/w342/kZ2nZw8D681aphje8NJi8EfbL1U.jpg",
+      "rating": 7.2,
+      "votes": 16956,
+      "genres": [
+       "Science Fiction",
+       "Thriller",
+       "Drama"
+      ],
+      "url": "https://www.themoviedb.org/movie/49047-gravity/watch?locale=SE",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "flag": "added",
+      "flag_date": "2026-12-03"
+     },
+     {
+      "key": "movie:177677",
+      "id": 177677,
+      "kind": "movie",
+      "title": "Mission: Impossible - Rogue Nation",
+      "year": 2015,
+      "date": "2015-07-28",
+      "overview": "Ethan and team take on their most impossible mission yet—eradicating 'The Syndicate', an International and highly-skilled rogue organization committed to destroying the IMF.",
+      "poster": "https://image.tmdb.org/t/p/w342/mXwC63mlpijqllhoeGnKBGgPtBa.jpg",
+      "rating": 7.2,
+      "votes": 10147,
+      "genres": [
+       "Action",
+       "Adventure"
+      ],
+      "url": "https://www.themoviedb.org/movie/177677-mission-impossible-rogue-nation/watch?locale=SE",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "flag": "added",
+      "flag_date": "2026-11-29"
+     },
+     {
+      "key": "movie:454626",
+      "id": 454626,
+      "kind": "movie",
+      "title": "Sonic the Hedgehog",
+      "year": 2020,
+      "date": "2020-02-12",
+      "overview": "Powered with incredible speed, Sonic The Hedgehog embraces his new home on Earth. That is, until Sonic sparks the attention of super-uncool evil genius Dr. Robotnik. Now it’s super-villain vs.",
+      "poster": "https://image.tmdb.org/t/p/w342/aQvJ5WPzZgYVDrxLX4R6cLJCEaQ.jpg",
+      "rating": 7.3,
+      "votes": 10704,
+      "genres": [
+       "Action",
+       "Science Fiction",
+       "Comedy"
+      ],
+      "url": "https://www.themoviedb.org/movie/454626-sonic-the-hedgehog/watch?locale=SE",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "flag": "added",
+      "flag_date": "2026-11-29"
+     },
+     {
+      "key": "movie:1458300",
+      "id": 1458300,
+      "kind": "movie",
+      "title": "The Mosquito Bowl",
+      "year": 2026,
+      "date": "2026-10-29",
+      "overview": "In the aftermath of Pearl Harbor, four college football stars enlist in the US Marines, discovering the strength of brotherhood and the cost of war.",
+      "poster": "https://image.tmdb.org/t/p/w342/wf5oOf7Em9bBoXniXiXvnGtZ6qs.jpg",
+      "rating": 7.5,
+      "votes": 159,
+      "genres": [
+       "War",
+       "Drama"
+      ],
+      "url": "https://www.themoviedb.org/movie/1458300-the-mosquito-bowl/watch?locale=SE",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "flag": "new_film"
+     },
+     {
+      "key": "tv:85077",
+      "id": 85077,
+      "kind": "tv",
+      "title": "The Chosen",
+      "year": 2019,
+      "date": "2019-04-21",
+      "overview": "The life of Christ through the eyes of those who encountered him.",
+      "poster": "https://image.tmdb.org/t/p/w342/nr0r7YTn1l84KLG1iCSO5ofHTvO.jpg",
+      "rating": 8.9,
+      "votes": 1097,
+      "genres": [
+       "Action & Adventure",
+       "Family",
+       "Drama"
+      ],
+      "url": "https://www.themoviedb.org/tv/85077-the-chosen/watch?locale=SE",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "flag": "new_episodes"
+     },
+     {
+      "key": "movie:1595124",
+      "id": 1595124,
+      "kind": "movie",
+      "title": "Steps",
+      "year": 2026,
+      "date": "2026-11-20",
+      "overview": "After being blamed for disrupting the Royal Ball with a stolen magic wand, a misunderstood stepsister accidentally turns her sister into a frog and must team up with Cinderella and an unlikely ally to save the kingdom and rewrite their…",
+      "poster": "https://image.tmdb.org/t/p/w342/jtfCcWZ3ZyKdgi0u7JVOxEOSSJP.jpg",
+      "rating": 7.2,
+      "votes": 170,
+      "genres": [
+       "Animation",
+       "Family",
+       "Comedy"
+      ],
+      "url": "https://www.themoviedb.org/movie/1595124-steps/watch?locale=SE",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "flag": "new_film"
+     },
+     {
+      "key": "tv:103540",
+      "id": 103540,
+      "kind": "tv",
+      "title": "Percy Jackson and the Olympians",
+      "year": 2023,
+      "date": "2023-12-19",
+      "overview": "Percy Jackson is on a dangerous quest. Outrunning monsters and outwitting gods, he must journey across America to return Zeus's master bolt and stop an all-out war.",
+      "poster": "https://image.tmdb.org/t/p/w342/zofPiEpwCRYaezOncTlQwXebHFU.jpg",
+      "rating": 7.3,
+      "votes": 895,
+      "genres": [
+       "Action & Adventure",
+       "Sci-Fi & Fantasy",
+       "Drama"
+      ],
+      "url": "https://www.themoviedb.org/tv/103540-percy-jackson-and-the-olympians/watch?locale=SE",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "flag": "new_episodes"
+     }
+    ]
+   },
+   {
+    "service": "SVT Play",
+    "titles": [
+     {
+      "key": "movie:771",
+      "id": 771,
+      "kind": "movie",
+      "title": "Home Alone",
+      "year": 1990,
+      "date": "1990-11-16",
+      "overview": "Eight-year-old Kevin McCallister makes the most of the situation after his family unwittingly leaves him behind when they go on Christmas vacation. When thieves try to break into his home, he puts up a fight like no other.",
+      "poster": "https://image.tmdb.org/t/p/w342/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg",
+      "rating": 7.5,
+      "votes": 13176,
+      "genres": [
+       "Comedy",
+       "Family"
+      ],
+      "url": "https://www.themoviedb.org/movie/771-home-alone/watch?locale=SE",
+      "on": [
+       {
+        "service": "SVT Play",
+        "type": "free"
+       }
+      ],
+      "flag": "added",
+      "flag_date": "2026-12-03"
+     },
+     {
+      "key": "movie:772",
+      "id": 772,
+      "kind": "movie",
+      "title": "Home Alone 2: Lost in New York",
+      "year": 1992,
+      "date": "1992-11-15",
+      "overview": "Instead of flying to Florida with his folks, Kevin ends up alone in New York, where he gets a hotel room with his dad's credit card—despite problems from a clerk and meddling bellboy.",
+      "poster": "https://image.tmdb.org/t/p/w342/uuitWHpJwxD1wruFl2nZHIb4UGN.jpg",
+      "rating": 6.8,
+      "votes": 11116,
+      "genres": [
+       "Comedy",
+       "Family",
+       "Adventure"
+      ],
+      "url": "https://www.themoviedb.org/movie/772-home-alone-2-lost-in-new-york/watch?locale=SE",
+      "on": [
+       {
+        "service": "SVT Play",
+        "type": "free"
+       }
+      ],
+      "flag": "added",
+      "flag_date": "2026-12-03"
+     },
+     {
+      "key": "movie:845781",
+      "id": 845781,
+      "kind": "movie",
+      "title": "Red One",
+      "year": 2024,
+      "date": "2024-10-31",
+      "overview": "After Santa Claus (codename: Red One) is kidnapped, the North Pole's Head of Security must team up with the world's most infamous tracker in a globe-trotting, action-packed mission to save Christmas.",
+      "poster": "https://image.tmdb.org/t/p/w342/cdqLnri3NEGcmfnqwk2TSIYtddg.jpg",
+      "rating": 6.9,
+      "votes": 3279,
+      "genres": [
+       "Action",
+       "Adventure",
+       "Comedy"
+      ],
+      "url": "https://www.themoviedb.org/movie/845781-red-one/watch?locale=SE",
+      "on": [
+       {
+        "service": "SVT Play",
+        "type": "free"
+       }
+      ],
+      "flag": "added",
+      "flag_date": "2026-12-03"
+     },
+     {
+      "key": "movie:508",
+      "id": 508,
+      "kind": "movie",
+      "title": "Love Actually",
+      "year": 2003,
+      "date": "2003-09-07",
+      "overview": "Eight very different London couples deal with their romantic lives in various loosely interrelated tales all set during a frantic month before Christmas.",
+      "poster": "https://image.tmdb.org/t/p/w342/7QPeVsr9rcFU9Gl90yg0gTOTpVv.jpg",
+      "rating": 7.1,
+      "votes": 7724,
+      "genres": [
+       "Comedy",
+       "Romance",
+       "Drama"
+      ],
+      "url": "https://www.themoviedb.org/movie/508-love-actually/watch?locale=SE",
+      "on": [
+       {
+        "service": "SVT Play",
+        "type": "free"
+       }
+      ],
+      "flag": "added",
+      "flag_date": "2026-11-29"
+     },
+     {
+      "key": "movie:1781031",
+      "id": 1781031,
+      "kind": "movie",
+      "title": "Tills stjärnorna faller ner",
+      "year": 2026,
+      "date": "2026-10-02",
+      "overview": "Sylvia and Marek are getting married. It's a scorching summer day and the entire family is gathered. But when the drink starts flowing and the dancing begins love is put to the test, loyalties are questioned and secrets are revealed.",
+      "poster": "https://image.tmdb.org/t/p/w342/bHngS9F18Ozok6x1APNdkHpVFVR.jpg",
+      "rating": 0.0,
+      "votes": 0,
+      "genres": [
+       "Comedy",
+       "Drama",
+       "Romance"
+      ],
+      "url": "https://www.themoviedb.org/movie/1781031-tills-stjarnorna-faller-ner/watch?locale=SE",
+      "on": [
+       {
+        "service": "SVT Play",
+        "type": "free"
+       }
+      ],
+      "flag": "new_film"
+     },
+     {
+      "key": "tv:255570",
+      "id": 255570,
+      "kind": "tv",
+      "title": "This City Is Ours",
+      "year": 2025,
+      "date": "2025-03-23",
+      "overview": "After trying to leave a world of crime, Michael is dragged back into the fold to answer questions. Back in Liverpool tensions continue to bubble amongst the remaining members of the gang, and a gangster who's just been let out of prison…",
+      "poster": "https://image.tmdb.org/t/p/w342/75BwofwAZbf6GlhP2m6NPpP3bW2.jpg",
+      "rating": 7.5,
+      "votes": 68,
+      "genres": [
+       "Drama",
+       "Crime"
+      ],
+      "url": "https://www.themoviedb.org/tv/255570-this-city-is-ours/watch?locale=SE",
+      "on": [
+       {
+        "service": "SVT Play",
+        "type": "free"
+       }
+      ],
+      "flag": "new_episodes"
+     },
+     {
+      "key": "movie:1766493",
+      "id": 1766493,
+      "kind": "movie",
+      "title": "Strindbergs Ensam",
+      "year": 2026,
+      "date": "2026-09-25",
+      "overview": "Based on Strindberg's autobiographical book of the same name. Is it better to self isolate than to put in all the work it takes to maintain a social life?",
+      "poster": "https://image.tmdb.org/t/p/w342/jJjmDXrQ5niBL8YSQRLz0dMWNfu.jpg",
+      "rating": 0.0,
+      "votes": 0,
+      "genres": [
+       "Drama"
+      ],
+      "url": "https://www.themoviedb.org/movie/1766493-strindbergs-ensam/watch?locale=SE",
+      "on": [
+       {
+        "service": "SVT Play",
+        "type": "free"
+       }
+      ],
+      "flag": "new_film"
+     },
+     {
+      "key": "tv:274237",
+      "id": 274237,
+      "kind": "tv",
+      "title": "The One That Got Away",
+      "original_title": "Cleddau",
+      "year": 2024,
+      "date": "2024-10-13",
+      "overview": "The shocking murder of a nurse opens old wounds in a small-town community, throwing a historic conviction into doubt, raising the horrifying prospect of a copycat killer and reuniting two former lovers tasked with finding the killer.",
+      "poster": "https://image.tmdb.org/t/p/w342/whwnpnIUvEB7m2nqcnXkZV4qXF5.jpg",
+      "rating": 6.5,
+      "votes": 15,
+      "genres": [
+       "Drama",
+       "Mystery",
+       "Crime"
+      ],
+      "url": "https://www.themoviedb.org/tv/274237-cleddau/watch?locale=SE",
+      "on": [
+       {
+        "service": "SVT Play",
+        "type": "free"
+       }
+      ],
+      "flag": "new_episodes"
+     }
+    ]
+   },
+   {
+    "service": "TV4 Play",
+    "titles": [
+     {
+      "key": "movie:482981",
+      "id": 482981,
+      "kind": "movie",
+      "title": "Wild Rose",
+      "year": 2019,
+      "date": "2019-04-12",
+      "overview": "A young Scottish singer, Rose-Lynn Harlan, dreams of making it as a country artist in Nashville after being released from prison.",
+      "poster": "https://image.tmdb.org/t/p/w342/79THplH9WM7y3gRPYM4dcC0IRPw.jpg",
+      "rating": 6.8,
+      "votes": 378,
+      "genres": [
+       "Music",
+       "Comedy",
+       "Drama"
+      ],
+      "url": "https://www.themoviedb.org/movie/482981-wild-rose/watch?locale=SE",
+      "on": [
+       {
+        "service": "TV4 Play",
+        "type": "ads"
+       }
+      ],
+      "flag": "added",
+      "flag_date": "2026-11-30"
+     },
+     {
+      "key": "movie:1288072",
+      "id": 1288072,
+      "kind": "movie",
+      "title": "Keeper",
+      "year": 2025,
+      "date": "2025-11-12",
+      "overview": "Liz and Malcolm escape for a romantic anniversary weekend at a secluded cabin. When Malcolm suddenly returns to the city, Liz finds herself isolated and in the presence of an unspeakable evil that reveals the cabin's horrifying secrets.",
+      "poster": "https://image.tmdb.org/t/p/w342/mbGHijUc0C3fcM12l6ro6FgxIvg.jpg",
+      "rating": 5.7,
+      "votes": 389,
+      "genres": [
+       "Horror",
+       "Mystery"
+      ],
+      "url": "https://www.themoviedb.org/movie/1288072-keeper/watch?locale=SE",
+      "on": [
+       {
+        "service": "TV4 Play",
+        "type": null
+       }
+      ],
+      "flag": "added",
+      "flag_date": "2026-11-27"
+     },
+     {
+      "key": "movie:396194",
+      "id": 396194,
+      "kind": "movie",
+      "title": "Ennio",
+      "year": 2022,
+      "date": "2022-02-17",
+      "overview": "A portrait of Ennio Morricone, the most popular and prolific film composer of the 20th century, the one most loved by the international public, a two-time Oscar winner and the author of over five hundred unforgettable scores.",
+      "poster": "https://image.tmdb.org/t/p/w342/lEuLAubp74HYztEyNYpEx3AoqOu.jpg",
+      "rating": 8.3,
+      "votes": 397,
+      "genres": [
+       "Documentary",
+       "Music",
+       "History"
+      ],
+      "url": "https://www.themoviedb.org/movie/396194-ennio/watch?locale=SE",
+      "on": [
+       {
+        "service": "TV4 Play",
+        "type": "ads"
+       }
+      ],
+      "flag": "added",
+      "flag_date": "2026-11-27"
+     },
+     {
+      "key": "movie:47735",
+      "id": 47735,
+      "kind": "movie",
+      "title": "Summer with Monika",
+      "original_title": "Sommaren med Monika",
+      "year": 1953,
+      "date": "1953-02-09",
+      "overview": "One summer day, two teens begin a reckless affair and abandon their families to be with one another.",
+      "poster": "https://image.tmdb.org/t/p/w342/82hLsn67V9TjgrLOZCFL7247pJd.jpg",
+      "rating": 7.3,
+      "votes": 412,
+      "genres": [
+       "Drama",
+       "Romance"
+      ],
+      "url": "https://www.themoviedb.org/movie/47735-sommaren-med-monika/watch?locale=SE",
+      "on": [
+       {
+        "service": "TV4 Play",
+        "type": null
+       }
+      ],
+      "flag": "added",
+      "flag_date": "2026-11-27"
+     },
+     {
+      "key": "movie:1754839",
+      "id": 1754839,
+      "kind": "movie",
+      "title": "ASAP Rocky – The Assault in Stockholm",
+      "original_title": "ASAP ROCKY - misshandeln i Stockholm",
+      "year": 2026,
+      "date": "2026-09-20",
+      "overview": "Global superstar A$AP Rocky was arrested following an assault in Stockholm in 2019. It became a major international news story. Here, those who were there recount what actually happened.",
+      "poster": "https://image.tmdb.org/t/p/w342/cTEwnGvnkbKd6Fq9FjdhxGXB4BK.jpg",
+      "rating": 0.0,
+      "votes": 0,
+      "genres": [
+       "Documentary"
+      ],
+      "url": "https://www.themoviedb.org/movie/1754839-asap-rocky-misshandeln-i-stockholm/watch?locale=SE",
+      "on": [
+       {
+        "service": "TV4 Play",
+        "type": "ads"
+       }
+      ],
+      "flag": "new_film"
+     },
+     {
+      "key": "tv:244447",
+      "id": 244447,
+      "kind": "tv",
+      "title": "The Hunting Wives",
+      "year": 2025,
+      "date": "2025-07-21",
+      "overview": "Sophie trades New England for East Texas and falls into a wealthy socialite's magnetic orbit — where a clique of housewives hide deadly secrets.",
+      "poster": "https://image.tmdb.org/t/p/w342/iKL02GmejLCGBJr7XHU82vvqA1C.jpg",
+      "rating": 6.9,
+      "votes": 131,
+      "genres": [
+       "Drama",
+       "Mystery"
+      ],
+      "url": "https://www.themoviedb.org/tv/244447-the-hunting-wives/watch?locale=SE",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       },
+       {
+        "service": "TV4 Play",
+        "type": "ads"
+       }
+      ],
+      "flag": "new_episodes"
+     },
+     {
+      "key": "movie:1798482",
+      "id": 1798482,
+      "kind": "movie",
+      "title": "Robyn – From Child Star to Global Star",
+      "original_title": "Robyn - Från barnstjärna till världsstjärna",
+      "year": 2026,
+      "date": "2026-10-15",
+      "overview": "She made her breakthrough as a teenager and quickly became one of Sweden’s biggest pop stars. Since then, Robyn has followed her own path, building an international career on her own terms.",
+      "poster": "https://image.tmdb.org/t/p/w342/j7G9S3bX5bQyZT026wtjntCCpDc.jpg",
+      "rating": 0.0,
+      "votes": 0,
+      "genres": [
+       "Documentary"
+      ],
+      "url": "https://www.themoviedb.org/movie/1798482-robyn-fran-barnstjarna-till-varldsstjarna/watch?locale=SE",
+      "on": [
+       {
+        "service": "TV4 Play",
+        "type": "ads"
+       }
+      ],
+      "flag": "new_film"
+     },
+     {
+      "key": "tv:87940",
+      "id": 87940,
+      "kind": "tv",
+      "title": "Hudson & Rex",
+      "year": 2019,
+      "date": "2019-02-25",
+      "overview": "Detective Charlie Hudson teams up with what he calls his \"highly trained law enforcement animal\" German Shepherd dog named Rex who he prefers to team up with because he doesn't talk his ear off.",
+      "poster": "https://image.tmdb.org/t/p/w342/l5N985pVvDC41QwEprORSoGz3Q5.jpg",
+      "rating": 8.3,
+      "votes": 128,
+      "genres": [
+       "Drama",
+       "Crime"
+      ],
+      "url": "https://www.themoviedb.org/tv/87940-hudson-rex/watch?locale=SE",
+      "on": [
+       {
+        "service": "TV4 Play",
+        "type": "ads"
+       }
+      ],
+      "flag": "new_episodes"
+     }
+    ]
+   }
+  ],
+  "classics": [
+   {
+    "key": "movie:333339",
+    "id": 333339,
+    "kind": "movie",
+    "title": "Ready Player One",
+    "year": 2018,
+    "date": "2018-03-28",
+    "overview": "When the creator of a popular video game system dies, a virtual contest is created to compete for his fortune.",
+    "poster": "https://image.tmdb.org/t/p/w342/pU1ULUq8D3iRxl1fdX2lZIzdHuI.jpg",
+    "rating": 7.6,
+    "votes": 17677,
+    "genres": [
+     "Adventure",
+     "Action",
+     "Science Fiction"
+    ],
+    "url": "https://www.themoviedb.org/movie/333339-ready-player-one/watch?locale=SE",
+    "on": [
+     {
+      "service": "Netflix",
+      "type": "flatrate"
+     }
+    ]
+   },
+   {
+    "key": "movie:771",
+    "id": 771,
+    "kind": "movie",
+    "title": "Home Alone",
+    "year": 1990,
+    "date": "1990-11-16",
+    "overview": "Eight-year-old Kevin McCallister makes the most of the situation after his family unwittingly leaves him behind when they go on Christmas vacation. When thieves try to break into his home, he puts up a fight like no other.",
+    "poster": "https://image.tmdb.org/t/p/w342/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg",
+    "rating": 7.5,
+    "votes": 13176,
+    "genres": [
+     "Comedy",
+     "Family"
+    ],
+    "url": "https://www.themoviedb.org/movie/771-home-alone/watch?locale=SE",
+    "on": [
+     {
+      "service": "SVT Play",
+      "type": "free"
+     }
+    ]
+   },
+   {
+    "key": "movie:1124",
+    "id": 1124,
+    "kind": "movie",
+    "title": "The Prestige",
+    "year": 2006,
+    "date": "2006-10-19",
+    "overview": "A mysterious story of two magicians whose intense rivalry leads them on a life-long battle for supremacy -- full of obsession, deceit and jealousy with dangerous and deadly consequences.",
+    "poster": "https://image.tmdb.org/t/p/w342/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg",
+    "rating": 8.2,
+    "votes": 18566,
+    "genres": [
+     "Drama",
+     "Mystery",
+     "Science Fiction"
+    ],
+    "url": "https://www.themoviedb.org/movie/1124-the-prestige/watch?locale=SE",
+    "on": [
+     {
+      "service": "Netflix",
+      "type": "flatrate"
+     }
+    ]
+   },
+   {
+    "key": "tv:246",
+    "id": 246,
+    "kind": "tv",
+    "title": "Avatar: The Last Airbender",
+    "year": 2005,
+    "date": "2005-02-21",
+    "overview": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+    "poster": "https://image.tmdb.org/t/p/w342/yaGt4GIutpbXHsv48tWceWg6s56.jpg",
+    "rating": 8.8,
+    "votes": 5267,
+    "genres": [
+     "Animation",
+     "Action & Adventure",
+     "Sci-Fi & Fantasy"
+    ],
+    "url": "https://www.themoviedb.org/tv/246-avatar-the-last-airbender/watch?locale=SE",
+    "on": [
+     {
+      "service": "Netflix",
+      "type": "flatrate"
+     }
+    ]
+   },
+   {
+    "key": "tv:90462",
+    "id": 90462,
+    "kind": "tv",
+    "title": "Chucky",
+    "year": 2021,
+    "date": "2021-10-12",
+    "overview": "After a vintage Chucky doll turns up at a suburban yard sale, an idyllic American town is thrown into chaos as a series of horrifying murders begin to expose the town’s hypocrisies and secrets.",
+    "poster": "https://image.tmdb.org/t/p/w342/sdCJbGkvnIsIKLxaFQrviriODVq.jpg",
+    "rating": 7.8,
+    "votes": 4247,
+    "genres": [
+     "Crime",
+     "Comedy",
+     "Mystery"
+    ],
+    "url": "https://www.themoviedb.org/tv/90462-chucky/watch?locale=SE",
+    "on": [
+     {
+      "service": "Netflix",
+      "type": "flatrate"
+     }
+    ]
+   },
+   {
+    "key": "tv:124834",
+    "id": 124834,
+    "kind": "tv",
+    "title": "Heartstopper",
+    "year": 2022,
+    "date": "2022-04-22",
+    "overview": "Teens Charlie and Nick discover their unlikely friendship might be something more as they navigate school and young love.",
+    "poster": "https://image.tmdb.org/t/p/w342/dQc0QbDiHjGmWxTfKtBgYtS4bj5.jpg",
+    "rating": 8.6,
+    "votes": 1806,
+    "genres": [
+     "Drama"
+    ],
+    "url": "https://www.themoviedb.org/tv/124834-heartstopper/watch?locale=SE",
+    "on": [
+     {
+      "service": "Netflix",
+      "type": "flatrate"
+     }
+    ]
+   },
+   {
+    "key": "movie:242828",
+    "id": 242828,
+    "kind": "movie",
+    "title": "When Marnie Was There",
+    "original_title": "思い出のマーニー",
+    "year": 2014,
+    "date": "2014-07-19",
+    "overview": "Upon being sent to live with relatives in the countryside due to an illness, an emotionally distant adolescent girl becomes obsessed with an abandoned mansion and infatuated with a girl who lives there - a girl who may or may not be real.",
+    "poster": "https://image.tmdb.org/t/p/w342/vug1dvDI1tSa60Z8qjCuUE7ntkO.jpg",
+    "rating": 7.9,
+    "votes": 2060,
+    "genres": [
+     "Animation",
+     "Drama",
+     "Family"
+    ],
+    "url": "https://www.themoviedb.org/movie/242828-si-i-chu-nomani/watch?locale=SE",
+    "on": [
+     {
+      "service": "Netflix",
+      "type": "flatrate"
+     }
+    ]
+   },
+   {
+    "key": "movie:791373",
+    "id": 791373,
+    "kind": "movie",
+    "title": "Zack Snyder's Justice League",
+    "year": 2021,
+    "date": "2021-03-18",
+    "overview": "Determined to ensure Superman's ultimate sacrifice was not in vain, Bruce Wayne aligns forces with Diana Prince with plans to recruit a team of metahumans to protect the world from an approaching threat of catastrophic proportions.",
+    "poster": "https://image.tmdb.org/t/p/w342/tnAuB8q5vv7Ax9UAEje5Xi4BXik.jpg",
+    "rating": 8.1,
+    "votes": 11345,
+    "genres": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "url": "https://www.themoviedb.org/movie/791373-zack-snyder-s-justice-league/watch?locale=SE",
+    "on": [
+     {
+      "service": "Netflix",
+      "type": "flatrate"
+     }
+    ]
+   }
+  ],
+  "top10": {
+   "week": {
+    "end": "2026-11-29",
+    "start": "2026-11-23"
+   },
+   "url": "https://www.netflix.com/tudum/top10/sweden",
+   "films": [
+    {
+     "kind": "movie",
+     "match": {
+      "date": "2026-07-29",
+      "genres": [
+       "Science Fiction",
+       "Action",
+       "Adventure"
+      ],
+      "id": 969681,
+      "key": "movie:969681",
+      "kind": "movie",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control.",
+      "poster": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+      "rating": 8.4,
+      "title": "Spider-Man: Brand New Day",
+      "url": "https://www.themoviedb.org/movie/969681/watch?locale=SE",
+      "votes": 7261,
+      "year": 2026
+     },
+     "rank": 1,
+     "title": "Spider-Man: Brand New Day",
+     "weeks": 1
+    },
+    {
+     "kind": "movie",
+     "match": {
+      "date": "2026-11-18",
+      "genres": [
+       "Romance",
+       "Comedy"
+      ],
+      "id": 1551025,
+      "key": "movie:1551025",
+      "kind": "movie",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "When a no-nonsense bodyguard is assigned to protect a charming action star over the holidays, sparks fly, secrets unravel, and Christmas gets a whole lot more complicated.",
+      "poster": "https://image.tmdb.org/t/p/w342/5bsXFYXOlbzHBpl9mPaxmOPIQJ9.jpg",
+      "rating": 6.8,
+      "title": "Guarding Stars",
+      "url": "https://www.themoviedb.org/movie/1551025/watch?locale=SE",
+      "votes": 190,
+      "year": 2026
+     },
+     "rank": 2,
+     "title": "Guarding Stars",
+     "weeks": 2
+    },
+    {
+     "kind": "movie",
+     "match": {
+      "date": "2026-11-12",
+      "genres": [
+       "Romance",
+       "Comedy"
+      ],
+      "id": 1757174,
+      "key": "movie:1757174",
+      "kind": "movie",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "original_title": "Bara till jul",
+      "overview": "Craving a change of pace, work-hard-play-hard city girl Freddie swaps lives with her homebody sister Mattie at Christmas time, only to unwrap a whole new kind of mess.",
+      "poster": "https://image.tmdb.org/t/p/w342/9kHrUoPF2rl5Hj0QMquAy3xznXT.jpg",
+      "rating": 6.5,
+      "title": "The Christmas Switch",
+      "url": "https://www.themoviedb.org/movie/1757174/watch?locale=SE",
+      "votes": 88,
+      "year": 2026
+     },
+     "rank": 3,
+     "title": "The Christmas Switch",
+     "weeks": 3
+    },
+    {
+     "kind": "movie",
+     "match": {
+      "date": "2026-10-29",
+      "genres": [
+       "War",
+       "Drama"
+      ],
+      "id": 1458300,
+      "key": "movie:1458300",
+      "kind": "movie",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "In the aftermath of Pearl Harbor, four college football stars enlist in the US Marines, discovering the strength of brotherhood and the cost of war.",
+      "poster": "https://image.tmdb.org/t/p/w342/wf5oOf7Em9bBoXniXiXvnGtZ6qs.jpg",
+      "rating": 7.5,
+      "title": "The Mosquito Bowl",
+      "url": "https://www.themoviedb.org/movie/1458300/watch?locale=SE",
+      "votes": 144,
+      "year": 2026
+     },
+     "rank": 4,
+     "title": "The Mosquito Bowl",
+     "weeks": 1
+    },
+    {
+     "kind": "movie",
+     "match": {
+      "date": "2026-11-20",
+      "genres": [
+       "Animation",
+       "Family",
+       "Comedy"
+      ],
+      "id": 1595124,
+      "key": "movie:1595124",
+      "kind": "movie",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "After being blamed for disrupting the Royal Ball with a stolen magic wand, a misunderstood stepsister accidentally turns her sister into a frog and must team up with Cinderella and an unlikely ally to save the kingdom and rewrite their…",
+      "poster": "https://image.tmdb.org/t/p/w342/jtfCcWZ3ZyKdgi0u7JVOxEOSSJP.jpg",
+      "rating": 7.2,
+      "title": "Steps",
+      "url": "https://www.themoviedb.org/movie/1595124/watch?locale=SE",
+      "votes": 160,
+      "year": 2026
+     },
+     "rank": 5,
+     "title": "Steps",
+     "weeks": 2
+    },
+    {
+     "kind": "movie",
+     "match": null,
+     "rank": 6,
+     "title": "Dr. Seuss' The Grinch",
+     "weeks": 10
+    },
+    {
+     "kind": "movie",
+     "match": {
+      "date": "2026-11-27",
+      "genres": [
+       "Drama"
+      ],
+      "id": 1480665,
+      "key": "movie:1480665",
+      "kind": "movie",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "original_title": "Quasimodo, l'âme de Paris",
+      "overview": "Paris, 1830. As cholera threatens to ravage the city, a hunchback hunted for medical experiments is caught between political turmoil and impossible love.",
+      "poster": "https://image.tmdb.org/t/p/w342/ohAHJlZqmvoRBrJ3Cnfx66GSlZp.jpg",
+      "rating": 6.5,
+      "title": "The Hunchback, Soul of Paris",
+      "url": "https://www.themoviedb.org/movie/1480665/watch?locale=SE",
+      "votes": 95,
+      "year": 2026
+     },
+     "rank": 7,
+     "title": "The Hunchback, Soul of Paris",
+     "weeks": 1
+    },
+    {
+     "kind": "movie",
+     "match": {
+      "date": "2026-11-24",
+      "genres": [
+       "Documentary"
+      ],
+      "id": 1802703,
+      "key": "movie:1802703",
+      "kind": "movie",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "Traces Lowe's career from his breakout roles in “The Outsiders” and “St. Elmo’s Fire” to his Emmy-nominated performance on “The West Wing” and how he maintained his Hollywood career.",
+      "poster": "https://image.tmdb.org/t/p/w342/dydflxYhZ0UCS5gaz8iCKFcEAvE.jpg",
+      "rating": 6.6,
+      "title": "Rob Lowe: The Outsider",
+      "url": "https://www.themoviedb.org/movie/1802703/watch?locale=SE",
+      "votes": 10,
+      "year": 2026
+     },
+     "rank": 8,
+     "title": "Rob Lowe: The Outsider",
+     "weeks": 1
+    },
+    {
+     "kind": "movie",
+     "match": {
+      "date": "2019-11-08",
+      "genres": [
+       "Crime"
+      ],
+      "id": 511322,
+      "key": "movie:511322",
+      "kind": "movie",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "Career con man Roy sets his sights on his latest mark: recently widowed Betty, worth millions. And he means to take it all. But as the two draw closer, what should have been another simple swindle takes on the ultimate stakes.",
+      "poster": "https://image.tmdb.org/t/p/w342/6kmxXfg3aSWrzUlEPt2L0YD4jz9.jpg",
+      "rating": 6.7,
+      "title": "The Good Liar",
+      "url": "https://www.themoviedb.org/movie/511322/watch?locale=SE",
+      "votes": 1330,
+      "year": 2019
+     },
+     "rank": 9,
+     "title": "The Good Liar",
+     "weeks": 2
+    },
+    {
+     "kind": "movie",
+     "match": {
+      "date": "2025-03-12",
+      "genres": [
+       "Mystery",
+       "Thriller"
+      ],
+      "id": 1233575,
+      "key": "movie:1233575",
+      "kind": "movie",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "When intelligence agent Kathryn Woodhouse is suspected of betraying the nation, her husband – also a legendary agent – faces the ultimate test of whether to be loyal to his marriage, or his country.",
+      "poster": "https://image.tmdb.org/t/p/w342/hHPovtU4b96LHcoeEwRkGHI5btw.jpg",
+      "rating": 6.4,
+      "title": "Black Bag",
+      "url": "https://www.themoviedb.org/movie/1233575/watch?locale=SE",
+      "votes": 1470,
+      "year": 2025
+     },
+     "rank": 10,
+     "title": "Black Bag",
+     "weeks": 2
+    }
+   ],
+   "tv": [
+    {
+     "kind": "tv",
+     "match": {
+      "date": "2026-11-23",
+      "genres": [
+       "Crime",
+       "Documentary",
+       "Drama"
+      ],
+      "id": 340615,
+      "key": "tv:340615",
+      "kind": "tv",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "An accident, a deadly fight or an elaborate cover-up? This true-crime series digs into the murder trials of Karen Read that sparked viral conspiracies.",
+      "poster": "https://image.tmdb.org/t/p/w342/449rpusr7ZtAqSsLcYHXqiIJfw7.jpg",
+      "rating": 5.7,
+      "title": "The Trials of Karen Read",
+      "url": "https://www.themoviedb.org/tv/340615/watch?locale=SE",
+      "votes": 9,
+      "year": 2026
+     },
+     "rank": 1,
+     "show": "The Trials of Karen Read",
+     "title": "The Trials of Karen Read: Season 1",
+     "weeks": 1
+    },
+    {
+     "kind": "tv",
+     "match": {
+      "date": "2026-11-26",
+      "genres": [
+       "Drama"
+      ],
+      "id": 338930,
+      "key": "tv:338930",
+      "kind": "tv",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "original_title": "Legevakta",
+      "overview": "A devoted team of medical professionals navigate personal struggles, political pressure and a risky new hire at an overwhelmed emergency room in Oslo.",
+      "poster": "https://image.tmdb.org/t/p/w342/oQUJId55qF6YZ3bhPZ12WP1c5m4.jpg",
+      "rating": 7.6,
+      "title": "Always on Call",
+      "url": "https://www.themoviedb.org/tv/338930/watch?locale=SE",
+      "votes": 7,
+      "year": 2026
+     },
+     "rank": 2,
+     "show": "Always on Call",
+     "title": "Always on Call: Season 1",
+     "weeks": 1
+    },
+    {
+     "kind": "tv",
+     "match": {
+      "date": "2026-11-28",
+      "genres": [
+       "Reality"
+      ],
+      "id": 341600,
+      "key": "tv:341600",
+      "kind": "tv",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "Salish Matter and seven of her closest friends compete in 12 epic holiday challenges for a mountain of Christmas presents, hosted by her dad, Jordan.",
+      "poster": "https://image.tmdb.org/t/p/w342/qDasTvECXJIDtfTG45s7caEKYGG.jpg",
+      "rating": 10.0,
+      "title": "Salish's 12 Games of Christmas",
+      "url": "https://www.themoviedb.org/tv/341600/watch?locale=SE",
+      "votes": 4,
+      "year": 2026
+     },
+     "rank": 3,
+     "show": "Salish's 12 Games of Christmas",
+     "title": "Salish's 12 Games of Christmas: Season 1",
+     "weeks": 1
+    },
+    {
+     "kind": "tv",
+     "match": {
+      "date": "2026-10-30",
+      "genres": [
+       "Drama",
+       "Mystery"
+      ],
+      "id": 336240,
+      "key": "tv:336240",
+      "kind": "tv",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "original_title": "Bytet",
+      "overview": "A seemingly idyllic home swap between Sicily and Stockholm turns toxic as two wealthy couples go to extremes to protect themselves — and their secrets.",
+      "poster": "https://image.tmdb.org/t/p/w342/1k8bldCgOvWk9IDaMqokUE78qaX.jpg",
+      "rating": 4.9,
+      "title": "A Couple of Lies",
+      "url": "https://www.themoviedb.org/tv/336240/watch?locale=SE",
+      "votes": 26,
+      "year": 2026
+     },
+     "rank": 4,
+     "show": "A Couple of Lies",
+     "title": "A Couple of Lies: Limited Series",
+     "weeks": 5
+    },
+    {
+     "kind": "tv",
+     "match": {
+      "date": "2025-07-21",
+      "genres": [
+       "Drama",
+       "Mystery"
+      ],
+      "id": 244447,
+      "key": "tv:244447",
+      "kind": "tv",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "Sophie trades New England for East Texas and falls into a wealthy socialite's magnetic orbit — where a clique of housewives hide deadly secrets.",
+      "poster": "https://image.tmdb.org/t/p/w342/iKL02GmejLCGBJr7XHU82vvqA1C.jpg",
+      "rating": 7.0,
+      "title": "The Hunting Wives",
+      "url": "https://www.themoviedb.org/tv/244447/watch?locale=SE",
+      "votes": 130,
+      "year": 2025
+     },
+     "rank": 5,
+     "show": "The Hunting Wives",
+     "title": "The Hunting Wives: Season 1",
+     "weeks": 1
+    },
+    {
+     "kind": "tv",
+     "match": {
+      "date": "2024-12-05",
+      "genres": [
+       "Action & Adventure",
+       "Drama",
+       "Mystery"
+      ],
+      "id": 225385,
+      "key": "tv:225385",
+      "kind": "tv",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "When a spy posing as a politician's wife learns her lover has been murdered, an old assassin friend joins her on a quest for truth — and vengeance.",
+      "poster": "https://image.tmdb.org/t/p/w342/srlsyEfIBz2MNWBndVc3opOaNGS.jpg",
+      "rating": 7.1,
+      "title": "Black Doves",
+      "url": "https://www.themoviedb.org/tv/225385/watch?locale=SE",
+      "votes": 512,
+      "year": 2024
+     },
+     "rank": 6,
+     "show": "Black Doves",
+     "title": "Black Doves: Season 2",
+     "weeks": 4
+    },
+    {
+     "kind": "tv",
+     "match": {
+      "date": "2026-11-11",
+      "genres": [
+       "Mystery",
+       "Drama"
+      ],
+      "id": 291507,
+      "key": "tv:291507",
+      "kind": "tv",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "On Halloween night, an all-girls dance squad tumbles into Catholic guilt, unholy desires and ghostly visions when an initiation goes to hell.",
+      "poster": "https://image.tmdb.org/t/p/w342/195kCuy2RqGaEAZDDpGTx7gBUBZ.jpg",
+      "rating": 8.1,
+      "title": "The Body",
+      "url": "https://www.themoviedb.org/tv/291507/watch?locale=SE",
+      "votes": 178,
+      "year": 2026
+     },
+     "rank": 7,
+     "show": "The Body",
+     "title": "The Body: Season 1",
+     "weeks": 3
+    },
+    {
+     "kind": "tv",
+     "match": {
+      "date": "2025-11-19",
+      "genres": [
+       "Family",
+       "Documentary"
+      ],
+      "id": 306074,
+      "key": "tv:306074",
+      "kind": "tv",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "At CrunchLabs, Mark Rober transforms wild ideas into reality, blending engineering and outrageous fun for science adventures you'll never forget.",
+      "poster": "https://image.tmdb.org/t/p/w342/ppEXlChC27GBXdRj93Qq3uvCBBD.jpg",
+      "rating": 9.7,
+      "title": "Mark Rober's CrunchLabs",
+      "url": "https://www.themoviedb.org/tv/306074/watch?locale=SE",
+      "votes": 3,
+      "year": 2025
+     },
+     "rank": 8,
+     "show": "Mark Rober's CrunchLabs",
+     "title": "Mark Rober's CrunchLabs: Season 6",
+     "weeks": 1
+    },
+    {
+     "kind": "tv",
+     "match": {
+      "date": "2022-02-20",
+      "genres": [
+       "Mystery",
+       "Drama",
+       "Sci-Fi & Fantasy"
+      ],
+      "id": 124364,
+      "key": "tv:124364",
+      "kind": "tv",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "Unravel the mystery of a nightmarish town in middle America that traps all those who enter. As the unwilling residents fight to keep a sense of normalcy and search for a way out, they must also survive the threats of the surrounding forest…",
+      "poster": "https://image.tmdb.org/t/p/w342/pRtJagIxpfODzzb0T0NAvZSzErC.jpg",
+      "rating": 8.5,
+      "title": "FROM",
+      "url": "https://www.themoviedb.org/tv/124364/watch?locale=SE",
+      "votes": 4493,
+      "year": 2022
+     },
+     "rank": 9,
+     "show": "From",
+     "title": "From: Season 1",
+     "weeks": 6
+    },
+    {
+     "kind": "tv",
+     "match": {
+      "date": "2022-02-20",
+      "genres": [
+       "Mystery",
+       "Drama",
+       "Sci-Fi & Fantasy"
+      ],
+      "id": 124364,
+      "key": "tv:124364",
+      "kind": "tv",
+      "on": [
+       {
+        "service": "Netflix",
+        "type": "flatrate"
+       }
+      ],
+      "overview": "Unravel the mystery of a nightmarish town in middle America that traps all those who enter. As the unwilling residents fight to keep a sense of normalcy and search for a way out, they must also survive the threats of the surrounding forest…",
+      "poster": "https://image.tmdb.org/t/p/w342/pRtJagIxpfODzzb0T0NAvZSzErC.jpg",
+      "rating": 8.5,
+      "title": "FROM",
+      "url": "https://www.themoviedb.org/tv/124364/watch?locale=SE",
+      "votes": 4493,
+      "year": 2022
+     },
+     "rank": 10,
+     "show": "From",
+     "title": "From: Season 2",
+     "weeks": 1
+    }
+   ]
+  }
+ },
+ "checkback": {
+  "headline": "We checked back",
+  "items": [
+   {
+    "headline": "Huang testifies to House leaders, denies passing secrets",
+    "then": "Tom's Hardware reported that Jensen Huang would appear before the Select Committee on China on December 1 and the Senate Banking Committee on December 3.",
+    "now": "In a closed-door interview with House committee leaders, Huang said he does not believe he gave sensitive information to Alice Huang. He also said Megaspeed did not divert chips to China \"to the best of my knowledge.\"",
+    "next": "His public Senate Banking Committee hearing on export controls was still ahead in that report.",
+    "status": "updated",
+    "pair_ids": [
+     "2026-11-25/jensen-huang-still-faces-china-and-senate-banking-committee",
+     "2026-12-02/jensen-huang-tells-lawmakers-he-gave-no-secrets-to-alice-hua"
+    ],
+    "original": {
+     "headline": "Jensen Huang still faces China and Senate Banking committee hearings",
+     "edition_id": "2026-11-25",
+     "sources": [
+      {
+       "name": "Tom's Hardware",
+       "url": "https://www.tomshardware.com/tech-industry/policy/reinstated-nvidia-ceo-jensen-huang-must-still-face-china-congressional-and-senate-banking-committees-senators-and-representatives-demand-answers-from-nvidia-ceo-on-national-security-threats-and-export-controls",
+       "title": "Reinstated Nvidia CEO Jensen Huang must still face China congressional and Senate Banking committees"
+      }
+     ],
+     "section": "tech",
+     "tier": "brief",
+     "slug": "jensen-huang-still-faces-china-and-senate-banking-committee"
+    },
+    "update": {
+     "headline": "Jensen Huang tells lawmakers he gave no secrets to Alice Huang",
+     "edition_id": "2026-12-02",
+     "sources": [
+      {
+       "name": "Ars Technica",
+       "url": "https://arstechnica.com/tech-policy/2026/12/jensen-huang-doesnt-think-he-gave-secret-info-to-chinese-spy-he-tells-congress/",
+       "title": "Jensen Huang: \"I do not believe that I ever provided\" secret info to Alice Huang"
+      },
+      {
+       "name": "Tom's Hardware",
+       "url": "https://www.tomshardware.com/tech-industry/policy/jensen-huang-says-he-didnt-know-alice-huang-was-a-spy-denies-involvement-in-chip-smuggling-nvidia-chief-releases-5-page-statement-for-private-session-with-house-select-committee-on-china",
+       "title": "Jensen Huang says he didn’t know Alice Huang was a spy, denies involvement in chip smuggling"
+      }
+     ],
+     "section": "tech",
+     "tier": "medium",
+     "slug": "jensen-huang-tells-lawmakers-he-gave-no-secrets-to-alice-hua"
+    }
+   },
+   {
+    "headline": "Take-Two pulls 11 unofficial GTA 6 PC ports from GitHub",
+    "then": "Rock Paper Shotgun relayed one creator's claim that Rockstar and Take-Two had moved to shut down an unofficial AI-generated GTA 6 PC port.",
+    "now": "Take-Two filed DMCA takedowns that removed 11 unofficial GTA 6 PC port projects from GitHub, citing fears about leaked console binaries, Rock Paper Shotgun reports.",
+    "next": "The later report does not say whether the creator's AI-generated port was among the 11.",
+    "status": "updated",
+    "pair_ids": [
+     "2026-11-26/gaming-4",
+     "2026-12-03/gaming-1"
+    ],
+    "original": {
+     "headline": "Rockstar reportedly targets AI-generated fake GTA 6 PC ports",
+     "edition_id": "2026-11-26",
+     "sources": [
+      {
+       "name": "Rock Paper Shotgun",
+       "url": "https://www.rockpapershotgun.com/ai-generated-gta-6-pc-ports-get-nuked-in-alleged-rockstar-takedown-spree-as-former-bungie-dev-hails-most-ridiculous-dumpster-fire-ever"
+      }
+     ],
+     "section": "gaming",
+     "tier": "gaming_news"
+    },
+    "update": {
+     "headline": "Take-Two pulls 11 unofficial GTA 6 PC ports off GitHub",
+     "edition_id": "2026-12-03",
+     "sources": [
+      {
+       "name": "Rock Paper Shotgun",
+       "url": "https://www.rockpapershotgun.com/11-unofficial-gta-6-pc-porting-efforts-taken-off-the-streets-after-take-two-launch-copyright-raid-on-github-citing-fears-about-leaked-console-binaries"
+      }
+     ],
+     "section": "gaming",
+     "tier": "gaming_news"
+    }
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checked_by": "claude-opus-5-5"
+ }
+}
