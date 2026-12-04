@@ -29,6 +29,7 @@ on:
       - "static/**"
       - "config.yaml"
       - "data/**"                # hand fixes to an edition; the workflow's own data commits don't trigger
+      - "tests/**"               # the tests gate the deploy
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/edition.yml"

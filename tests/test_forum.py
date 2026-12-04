@@ -551,7 +551,8 @@ def test_forum_command_runs_on_a_saved_edition(tmp_path):
     assert line.startswith("Botroom 2026-11-03: written:") and forum.load_day(data, DAY)
     assert "already written" in gen.run_forum(_cfg(), data, backend="api", env=KEY, llm_factory=make)
     usage = json.loads((data / "usage.json").read_text())
-    assert usage["months"]["2026-11"]["runs"][-1]["mode"] == "forum"
+    [month] = usage["months"].values()     # stamped with the real clock, so not a fixed month
+    assert month["runs"][-1]["mode"] == "forum"
 
 
 # ── the pages ────────────────────────────────────────────────────────────────

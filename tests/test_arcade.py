@@ -166,7 +166,8 @@ def test_friday_edition_and_backfill_command(tmp_path, offline):  # noqa: F811
     assert saved["arcade"]["code"] and saved["arcade"]["story"]["slug"]
     assert "already has" in gen.run_arcade(cfg, back, "2026-11-13", backend="api", env=KEY, llm_factory=factory())
     usage = json.loads((back / "usage.json").read_text(encoding="utf-8"))
-    assert usage["months"]["2026-11"]["runs"][-1]["mode"] == "arcade"
+    [month] = usage["months"].values()     # stamped with the real clock, so not a fixed month
+    assert month["runs"][-1]["mode"] == "arcade"
 
     site = tmp_path / "site"
     build(cfg, data, site)
