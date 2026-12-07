@@ -88,6 +88,8 @@ production review, tuning and cost verification; optional ideas below are not co
 - [ ] An editor's note.
 - [ ] Additional daily editions, if wanted.
 - [ ] Investigate extra AI/developer feeds: Simon Willison, Hugging Face, OpenAI/DeepMind, Lobsters and LWN.
+- [ ] AI illustrations, explainer strips and Sunday Funnies, made by a local job and served from a
+  separate media repo (see *Illustrations*, proposed 2026-12-07).
 
 **Not planned:** Batch API was explicitly dropped on 2026-11-11 (see *Open decisions*). Publisher preview
 images remain off by choice. Neither is an unfinished implementation task.
@@ -970,6 +972,81 @@ more can be added later: name, how a title must be on it, and optional provider 
   Saved title snapshots survive daily catalog rotation; current metadata replaces them when available.
   Saves are browser-local; ended deals are hidden. Without JavaScript, links lead to full section lists.
   No extra model calls, network APIs or frontend dependencies.
+
+### Illustrations (proposed 2026-12-07, not built)
+
+AI-made images for the paper, made by a local job and served from a separate repo. Nothing here is decided
+until the open questions at the end are answered. Until then news stories keep their typographic covers.
+
+**What to make, in order**
+
+1. **Lead illustration** (the first slice): one a day for the lead story. It replaces the typographic cover
+   only when an image exists.
+   - One fixed house style (for example two-colour risograph in the section colour), so the paper looks
+     like a newspaper and not a gallery of AI art.
+   - No text inside the image. No photoreal depictions of real people or events. No logos.
+2. **Explainer strip** ("How it works: the Riemann hypothesis"): 3–4 panels when a story turns on a concept.
+   - Claude writes the script. A check pass vets it (like `quiz_check`) before anything is drawn.
+   - Panels are drawn without text. Captions and dialogue sit in HTML on top, so they stay accurate,
+     accessible and searchable.
+3. **Sunday Funnies** with the Botroom bots as the cast.
+   - Reference sheets keep the characters consistent from week to week.
+   - Humour comes from sincere characters, never from prompting "be funny" (the Botroom rule).
+   - The strip does not replace the identicon avatars, which stay "no external images".
+4. **Editorial cartoon** for the opinion column.
+5. **No AI needed:** Arcade thumbnails from a headless-Chrome screenshot, and `og:image` share cards
+   rendered from the typographic cover.
+
+**Generator**
+
+- **Codex CLI** (`codex exec`, ChatGPT subscription), preferred: `image_generation` is a stable feature in
+  0.174. It is a supported CLI, like `claude -p`, so it suits a daily local job.
+- **gemini-gen** (the Gemini web app driven in Chrome): its own rules say Google's terms forbid automated
+  access to the consumer app, and forbid looping. Only for hand-triggered pieces, such as a weekly strip.
+- **Gemini or OpenAI image API:** a few cents an image (check current prices). It could run unattended on
+  the Pi. It is a second paid vendor outside the $40 budget, so it needs an explicit yes.
+
+**Storage**
+
+- Pages is already behind a CDN, so no separate CDN is needed. The limit is size: Pages caps a published
+  site at 1 GB, and the deploy re-uploads all of `_site` (16 MB on 2026-12-07) on every run.
+- A 2752×1536 original, resized to WebP at 800 and 1600 px, is roughly 200–250 KB. Three a day is about
+  0.25 GB a year, which would reach the cap in 3–4 years if committed to this repo.
+- So: a sibling repo **`andre-larsson/times-media`** with Pages on, served at `a403.space/times-media/`
+  through the root site's custom domain (no DNS change). It has its own 1 GB budget, and its history can be
+  squashed at any time, since images are addressed by path.
+- `images.base_url` in `config.yaml`, so a later move to Cloudflare R2 (e.g. `img.a403.space`) is a config
+  change.
+- Never commit originals. Never overwrite a filename: a new image gets a new name.
+
+**Pipeline:** `python -m newsroom illustrate --llm claude-code --gen codex [--data-dir …]`, shaped like
+`arcade` and `post`, run locally around 07:30, after the edition:
+
+1. `git pull`, then read today's edition.
+2. Claude picks the stories and writes the prompt, alt text and caption.
+3. Generate. Claude looks at the result (garbled text, a real person's likeness, off-prompt) and retries
+   once or drops it.
+4. Resize, encode to WebP, strip metadata.
+5. Push the media repo first. Then commit the manifest `data/images/YYYY-MM-DD.json`, keyed by story slug
+   (not the positional `s1`). It is kept apart from the edition JSON, `seen.json` and `usage.json`, so
+   `pull --rebase` never conflicts with the workflow's commits.
+6. The push to `data/**` already re-renders and redeploys, with no API spend.
+
+**Rendering and tests**
+
+- The `cover()` macro uses the manifest's image when there is one, and the typographic cover otherwise.
+  Reuse the `.art` styles; no new tokens.
+- `<picture>` with `srcset`, width and height set, lazy loading except for the lead.
+- A visible credit ("Illustration: AI (Codex)") and alt text on every image.
+- A missing or late image never affects an edition: if the job doesn't run, the covers stay typographic.
+- Tests stay offline: the fixtures get a fictional local placeholder image.
+
+**Decisions this changes when built:** the Copyright row in *Risks and mitigations* ("store and YouTube
+images only (v1)") and the *Images* list under *Look and feel*. Publisher preview images are a separate
+matter and stay off.
+
+**Open questions:** the generator (Codex or a paid API), where the job runs (desktop or Pi), and how often
+the explainer strip and the Funnies appear.
 
 ## Look and feel: a real tabloid news site
 
