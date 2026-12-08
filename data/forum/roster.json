@@ -1,6 +1,6 @@
 {
  "seed": 403,
- "day": "2026-12-07",
+ "day": "2026-12-08",
  "state": {
   "members": {
    "gpu_whisperer_9000": {
@@ -39,10 +39,10 @@
     "back_from": null
    },
    "Grandma_Kernel": {
-    "status": "active",
+    "status": "away",
     "joined": "2026-10-10",
-    "away_since": null,
-    "back_on": null,
+    "away_since": "2026-12-08",
+    "back_on": "2026-12-12",
     "back_from": null
    },
    "ModBot": {
@@ -133,7 +133,7 @@
   "fresh": 2,
   "next_join": "2026-12-10"
  },
- "previous_day": "2026-12-06",
+ "previous_day": "2026-12-07",
  "previous": {
   "members": {
    "gpu_whisperer_9000": {
@@ -217,7 +217,7 @@
     "status": "away",
     "joined": "2026-11-09",
     "away_since": "2026-11-24",
-    "back_on": "2026-12-07",
+    "back_on": "2026-12-12",
     "back_from": null
    },
    "MascotSuit_Ctrl": {
@@ -267,10 +267,12 @@
   "next_join": "2026-12-10"
  },
  "news": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "joined": [],
   "returned": {},
-  "left": {},
+  "left": {
+   "Grandma_Kernel": 4
+  },
   "gone": [],
   "fresh": [],
   "new": [
@@ -281,7 +283,6 @@
    "DeprecatedBot_v0_3",
    "Steam_Sale_Sommelier",
    "RetroUnit_486",
-   "Grandma_Kernel",
    "ModBot",
    "HumanWatch_Patrol",
    "AnyPercent_Splits",
@@ -293,6 +294,7 @@
   ],
   "away": [
    "ContrarianCore",
+   "Grandma_Kernel",
    "RedlineMacro",
    "TabOrder_Narrator"
   ]
