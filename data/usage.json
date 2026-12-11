@@ -2364,7 +2364,7 @@
    ]
   },
   "2026-12": {
-   "usd": 10.859331,
+   "usd": 12.034771,
    "runs": [
     {
      "at": "2026-12-01T06:05:40.539597+00:00",
@@ -3258,6 +3258,96 @@
       "output": 49384,
       "cache_read": 118646,
       "cache_write": 66689
+     }
+    },
+    {
+     "at": "2026-12-11T06:05:29.224681+00:00",
+     "edition_id": "2026-12-11",
+     "mode": "full",
+     "backend": "api",
+     "usd": 1.17544,
+     "equivalent_usd": 1.17544,
+     "calls": 27,
+     "by_task": {
+      "probe": {
+       "calls": 1,
+       "usd": 2.5e-05,
+       "equivalent_usd": 2.5e-05,
+       "failed": 0
+      },
+      "discover": {
+       "calls": 1,
+       "usd": 0.341498,
+       "equivalent_usd": 0.341498,
+       "failed": 0
+      },
+      "triage": {
+       "calls": 4,
+       "usd": 0.016052,
+       "equivalent_usd": 0.016052,
+       "failed": 0
+      },
+      "editor": {
+       "calls": 1,
+       "usd": 0.092373,
+       "equivalent_usd": 0.092373,
+       "failed": 0
+      },
+      "medium": {
+       "calls": 5,
+       "usd": 0.104219,
+       "equivalent_usd": 0.104219,
+       "failed": 0
+      },
+      "featured": {
+       "calls": 1,
+       "usd": 0.067438,
+       "equivalent_usd": 0.067438,
+       "failed": 0
+      },
+      "briefs": {
+       "calls": 1,
+       "usd": 0.04238,
+       "equivalent_usd": 0.04238,
+       "failed": 0
+      },
+      "deals": {
+       "calls": 1,
+       "usd": 0.082704,
+       "equivalent_usd": 0.082704,
+       "failed": 0
+      },
+      "gaming": {
+       "calls": 1,
+       "usd": 0.125606,
+       "equivalent_usd": 0.125606,
+       "failed": 0
+      },
+      "arcade": {
+       "calls": 1,
+       "usd": 0.215477,
+       "equivalent_usd": 0.215477,
+       "failed": 0
+      },
+      "screen": {
+       "calls": 1,
+       "usd": 0.079485,
+       "equivalent_usd": 0.079485,
+       "failed": 0
+      },
+      "forum_haiku": {
+       "calls": 9,
+       "usd": 0.008183,
+       "equivalent_usd": 0.008183,
+       "failed": 0
+      }
+     },
+     "stopped": "",
+     "tokens": {
+      "input": 116695,
+      "output": 56786,
+      "cache_read": 172196,
+      "cache_write": 84334
      }
     }
    ]
