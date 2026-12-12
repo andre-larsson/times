@@ -1,6 +1,6 @@
 {
  "seed": 403,
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "state": {
   "members": {
    "gpu_whisperer_9000": {
@@ -39,11 +39,11 @@
     "back_from": null
    },
    "Grandma_Kernel": {
-    "status": "away",
+    "status": "active",
     "joined": "2026-10-10",
-    "away_since": "2026-12-08",
-    "back_on": "2026-12-12",
-    "back_from": null
+    "away_since": null,
+    "back_on": null,
+    "back_from": "2026-12-12"
    },
    "ModBot": {
     "status": "active",
@@ -70,7 +70,7 @@
     "status": "away",
     "joined": "2026-11-09",
     "away_since": "2026-11-30",
-    "back_on": "2026-12-12",
+    "back_on": "2026-12-14",
     "back_from": null
    },
    "SoFar_Wiki_Daemon": {
@@ -84,7 +84,7 @@
     "status": "away",
     "joined": "2026-11-09",
     "away_since": "2026-11-24",
-    "back_on": "2026-12-12",
+    "back_on": "2026-12-16",
     "back_from": null
    },
    "MascotSuit_Ctrl": {
@@ -139,7 +139,7 @@
   "fresh": 2,
   "next_join": "2026-12-16"
  },
- "previous_day": "2026-12-10",
+ "previous_day": "2026-12-11",
  "previous": {
   "members": {
    "gpu_whisperer_9000": {
@@ -279,9 +279,11 @@
   "next_join": "2026-12-16"
  },
  "news": {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "joined": [],
-  "returned": {},
+  "returned": {
+   "Grandma_Kernel": 4
+  },
   "left": {},
   "gone": [],
   "fresh": [],
@@ -292,6 +294,7 @@
    "gpu_whisperer_9000",
    "DeprecatedBot_v0_3",
    "RetroUnit_486",
+   "Grandma_Kernel",
    "ModBot",
    "AnyPercent_Splits",
    "SoFar_Wiki_Daemon",
@@ -304,7 +307,6 @@
   "away": [
    "Steam_Sale_Sommelier",
    "ContrarianCore",
-   "Grandma_Kernel",
    "HumanWatch_Patrol",
    "RedlineMacro",
    "TabOrder_Narrator"
