@@ -1302,7 +1302,7 @@ GitHub Actions (hourly check; "Run workflow" button with an optional mode)
 │                 screen.json
 │  11. commit     push data/; workflow "enable" call (60-day keep-alive)
 │
-└─ job: deploy (after a published edition, or on code/template pushes) ───────
+└─ job: deploy (after a published edition, on code/template pushes, or to repair a failed deploy) ──
    12. render     → _site/       13. publish → GitHub Pages
 ```
 
@@ -1573,11 +1573,18 @@ The real file is in the repo; this is its shape.
 | `workflow_dispatch` from the Raspberry Pi (`ssh pi`, systemd timer `times-edition.timer`, 07:05 and 07:35 Stockholm, catch-up on boot) | The reliable trigger: GitHub's cron dropped every run for 12 hours on 2026-11-06, and dispatch is not affected. `/usr/local/bin/times-edition-trigger` posts a `mode: auto` dispatch with a fine-grained token (repo `times` only, Actions read/write, expires 2027-11, in root-only `/etc/times-trigger.env`). Set up 2026-11-06; the 07:35 attempt is a free retry |
 | `push` to `main` touching code, templates, static files or config | Skips `generate`; tests, renders and redeploys |
 
-- **generate job** (`contents: write`, `actions: write`): runs `newsroom generate`, commits `data/` when
-  published (`git pull --rebase` on a race), and when a slot was due calls the workflow `enable` endpoint
-  (keep-alive against the 60-day auto-disable).
+- **generate job** (`contents: write`, `actions: write`, `deployments: read`): runs `newsroom generate`,
+  commits `data/` when published (`git pull --rebase` on a race), and when a slot was due calls the workflow
+  `enable` endpoint (keep-alive against the 60-day auto-disable). A run with no new edition asks for a
+  redeploy when the newest `github-pages` deployment failed and the one before it didn't: one repair per
+  streak of failures, so a transient Pages error heals at the next run (the 07:35 dispatch or the hourly
+  check), and a real breakage such as failing tests doesn't fail every hour.
 - **deploy job** (`pages: write`, `id-token: write`): checks out `main` (so it includes the new edition),
   runs `pytest`, renders, uploads and deploys to Pages. Before the first edition, a placeholder page renders.
+  A failed `deploy-pages` waits 30 s and tries once more: the artifact API sometimes doesn't list a
+  fresh upload yet ("No artifacts named github-pages were found", 2026-11-25 and 2026-12-14). On
+  2026-12-14 that left the 12-13 paper live for a day, because the later runs had no new edition and skipped
+  the deploy.
 - Pushes made with `GITHUB_TOKEN` don't trigger workflows, so there are no loops.
 - Actions are pinned to commit SHAs of releases at least two weeks old: checkout v7.0.1, setup-uv v10.3.0,
   upload-pages-artifact v5.0.0, deploy-pages v5.0.1.
