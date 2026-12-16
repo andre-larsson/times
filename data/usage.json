@@ -2364,7 +2364,7 @@
    ]
   },
   "2026-12": {
-   "usd": 16.157525,
+   "usd": 17.401807,
    "runs": [
     {
      "at": "2026-12-01T06:05:40.539597+00:00",
@@ -3702,6 +3702,102 @@
       "output": 55281,
       "cache_read": 162859,
       "cache_write": 75618
+     }
+    },
+    {
+     "at": "2026-12-16T06:05:29.756261+00:00",
+     "edition_id": "2026-12-16",
+     "mode": "partial",
+     "backend": "api",
+     "usd": 1.244282,
+     "equivalent_usd": 1.244282,
+     "calls": 24,
+     "by_task": {
+      "probe": {
+       "calls": 1,
+       "usd": 2.5e-05,
+       "equivalent_usd": 2.5e-05,
+       "failed": 0
+      },
+      "discover": {
+       "calls": 1,
+       "usd": 0.331334,
+       "equivalent_usd": 0.331334,
+       "failed": 0
+      },
+      "triage": {
+       "calls": 4,
+       "usd": 0.014395,
+       "equivalent_usd": 0.014395,
+       "failed": 0
+      },
+      "editor": {
+       "calls": 1,
+       "usd": 0.081317,
+       "equivalent_usd": 0.081317,
+       "failed": 0
+      },
+      "featured": {
+       "calls": 1,
+       "usd": 0.021698,
+       "equivalent_usd": 0.021698,
+       "failed": 1
+      },
+      "medium": {
+       "calls": 4,
+       "usd": 0.091886,
+       "equivalent_usd": 0.091886,
+       "failed": 0
+      },
+      "briefs": {
+       "calls": 1,
+       "usd": 0.05094,
+       "equivalent_usd": 0.05094,
+       "failed": 0
+      },
+      "gaming": {
+       "calls": 1,
+       "usd": 0.098538,
+       "equivalent_usd": 0.098538,
+       "failed": 0
+      },
+      "opinion_pick": {
+       "calls": 1,
+       "usd": 0.149686,
+       "equivalent_usd": 0.149686,
+       "failed": 0
+      },
+      "opinion": {
+       "calls": 1,
+       "usd": 0.340748,
+       "equivalent_usd": 0.340748,
+       "failed": 0
+      },
+      "opinion_check": {
+       "calls": 1,
+       "usd": 0.035302,
+       "equivalent_usd": 0.035302,
+       "failed": 0
+      },
+      "forum_haiku": {
+       "calls": 6,
+       "usd": 0.006634,
+       "equivalent_usd": 0.006634,
+       "failed": 0
+      },
+      "forum_sonnet": {
+       "calls": 1,
+       "usd": 0.021779,
+       "equivalent_usd": 0.021779,
+       "failed": 0
+      }
+     },
+     "stopped": "",
+     "tokens": {
+      "input": 115241,
+      "output": 49244,
+      "cache_read": 187848,
+      "cache_write": 74261
      }
     }
    ]

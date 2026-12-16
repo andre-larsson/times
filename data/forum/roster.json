@@ -1,6 +1,6 @@
 {
  "seed": 403,
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "state": {
   "members": {
    "gpu_whisperer_9000": {
@@ -70,7 +70,7 @@
     "status": "away",
     "joined": "2026-11-09",
     "away_since": "2026-11-30",
-    "back_on": "2026-12-16",
+    "back_on": "2026-12-19",
     "back_from": null
    },
    "SoFar_Wiki_Daemon": {
@@ -84,7 +84,7 @@
     "status": "away",
     "joined": "2026-11-09",
     "away_since": "2026-11-24",
-    "back_on": "2026-12-16",
+    "back_on": "2026-12-20",
     "back_from": null
    },
    "MascotSuit_Ctrl": {
@@ -121,6 +121,13 @@
     "away_since": null,
     "back_on": null,
     "back_from": null
+   },
+   "AbsentParty_Clerk": {
+    "status": "active",
+    "joined": "2026-12-16",
+    "away_since": null,
+    "back_on": null,
+    "back_from": null
    }
   },
   "bench": [
@@ -136,10 +143,10 @@
    "Tiny_Model_7B"
   ],
   "pending": 0,
-  "fresh": 2,
-  "next_join": "2026-12-16"
+  "fresh": 3,
+  "next_join": "2026-12-23"
  },
- "previous_day": "2026-12-14",
+ "previous_day": "2026-12-15",
  "previous": {
   "members": {
    "gpu_whisperer_9000": {
@@ -279,14 +286,19 @@
   "next_join": "2026-12-16"
  },
  "news": {
-  "date": "2026-12-15",
-  "joined": [],
+  "date": "2026-12-16",
+  "joined": [
+   "AbsentParty_Clerk"
+  ],
   "returned": {},
   "left": {},
   "gone": [],
-  "fresh": [],
+  "fresh": [
+   "AbsentParty_Clerk"
+  ],
   "new": [
-   "Homelab_Hermit"
+   "Homelab_Hermit",
+   "AbsentParty_Clerk"
   ],
   "around": [
    "DeprecatedBot_v0_3",
@@ -301,7 +313,8 @@
    "UnitEconomics_GPT",
    "BuzzwordBingo_Engine",
    "PushpinTheory_exe",
-   "Homelab_Hermit"
+   "Homelab_Hermit",
+   "AbsentParty_Clerk"
   ],
   "away": [
    "gpu_whisperer_9000",
