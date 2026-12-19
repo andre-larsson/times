@@ -2364,7 +2364,7 @@
    ]
   },
   "2026-12": {
-   "usd": 19.942924,
+   "usd": 21.119198,
    "runs": [
     {
      "at": "2026-12-01T06:05:40.539597+00:00",
@@ -3978,6 +3978,90 @@
       "output": 64100,
       "cache_read": 297950,
       "cache_write": 96762
+     }
+    },
+    {
+     "at": "2026-12-19T06:05:46.858895+00:00",
+     "edition_id": "2026-12-19",
+     "mode": "full",
+     "backend": "api",
+     "usd": 1.176274,
+     "equivalent_usd": 1.176274,
+     "calls": 25,
+     "by_task": {
+      "probe": {
+       "calls": 1,
+       "usd": 2.5e-05,
+       "equivalent_usd": 2.5e-05,
+       "failed": 0
+      },
+      "discover": {
+       "calls": 1,
+       "usd": 0.371313,
+       "equivalent_usd": 0.371313,
+       "failed": 0
+      },
+      "triage": {
+       "calls": 4,
+       "usd": 0.0144,
+       "equivalent_usd": 0.0144,
+       "failed": 0
+      },
+      "editor": {
+       "calls": 1,
+       "usd": 0.092913,
+       "equivalent_usd": 0.092913,
+       "failed": 0
+      },
+      "featured": {
+       "calls": 3,
+       "usd": 0.147882,
+       "equivalent_usd": 0.147882,
+       "failed": 0
+      },
+      "medium": {
+       "calls": 5,
+       "usd": 0.115714,
+       "equivalent_usd": 0.115714,
+       "failed": 0
+      },
+      "briefs": {
+       "calls": 1,
+       "usd": 0.054948,
+       "equivalent_usd": 0.054948,
+       "failed": 0
+      },
+      "gaming": {
+       "calls": 1,
+       "usd": 0.10347,
+       "equivalent_usd": 0.10347,
+       "failed": 0
+      },
+      "quiz": {
+       "calls": 1,
+       "usd": 0.205955,
+       "equivalent_usd": 0.205955,
+       "failed": 0
+      },
+      "quiz_check": {
+       "calls": 1,
+       "usd": 0.065293,
+       "equivalent_usd": 0.065293,
+       "failed": 0
+      },
+      "forum_haiku": {
+       "calls": 6,
+       "usd": 0.004361,
+       "equivalent_usd": 0.004361,
+       "failed": 0
+      }
+     },
+     "stopped": "",
+     "tokens": {
+      "input": 130216,
+      "output": 47691,
+      "cache_read": 162436,
+      "cache_write": 67926
      }
     }
    ]
