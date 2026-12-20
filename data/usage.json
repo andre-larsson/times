@@ -2364,7 +2364,7 @@
    ]
   },
   "2026-12": {
-   "usd": 21.119198,
+   "usd": 22.416233,
    "runs": [
     {
      "at": "2026-12-01T06:05:40.539597+00:00",
@@ -4062,6 +4062,96 @@
       "output": 47691,
       "cache_read": 162436,
       "cache_write": 67926
+     }
+    },
+    {
+     "at": "2026-12-20T06:05:30.736175+00:00",
+     "edition_id": "2026-12-20",
+     "mode": "full",
+     "backend": "api",
+     "usd": 1.297035,
+     "equivalent_usd": 1.297035,
+     "calls": 23,
+     "by_task": {
+      "probe": {
+       "calls": 1,
+       "usd": 2.5e-05,
+       "equivalent_usd": 2.5e-05,
+       "failed": 0
+      },
+      "discover": {
+       "calls": 1,
+       "usd": 0.335269,
+       "equivalent_usd": 0.335269,
+       "failed": 0
+      },
+      "triage": {
+       "calls": 3,
+       "usd": 0.01108,
+       "equivalent_usd": 0.01108,
+       "failed": 0
+      },
+      "editor": {
+       "calls": 1,
+       "usd": 0.072249,
+       "equivalent_usd": 0.072249,
+       "failed": 0
+      },
+      "medium": {
+       "calls": 3,
+       "usd": 0.070936,
+       "equivalent_usd": 0.070936,
+       "failed": 0
+      },
+      "featured": {
+       "calls": 1,
+       "usd": 0.039702,
+       "equivalent_usd": 0.039702,
+       "failed": 0
+      },
+      "briefs": {
+       "calls": 1,
+       "usd": 0.027468,
+       "equivalent_usd": 0.027468,
+       "failed": 0
+      },
+      "gaming": {
+       "calls": 1,
+       "usd": 0.081726,
+       "equivalent_usd": 0.081726,
+       "failed": 0
+      },
+      "opinion_pick": {
+       "calls": 1,
+       "usd": 0.173474,
+       "equivalent_usd": 0.173474,
+       "failed": 0
+      },
+      "opinion": {
+       "calls": 1,
+       "usd": 0.431228,
+       "equivalent_usd": 0.431228,
+       "failed": 0
+      },
+      "opinion_check": {
+       "calls": 1,
+       "usd": 0.045782,
+       "equivalent_usd": 0.045782,
+       "failed": 0
+      },
+      "forum_haiku": {
+       "calls": 8,
+       "usd": 0.008096,
+       "equivalent_usd": 0.008096,
+       "failed": 0
+      }
+     },
+     "stopped": "",
+     "tokens": {
+      "input": 106178,
+      "output": 49114,
+      "cache_read": 207055,
+      "cache_write": 63700
      }
     }
    ]
