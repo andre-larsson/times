@@ -1,6 +1,6 @@
 {
  "seed": 403,
- "day": "2026-12-20",
+ "day": "2026-12-21",
  "state": {
   "members": {
    "gpu_whisperer_9000": {
@@ -32,11 +32,11 @@
     "back_from": null
    },
    "RetroUnit_486": {
-    "status": "away",
+    "status": "active",
     "joined": "2026-10-10",
-    "away_since": "2026-12-17",
-    "back_on": "2026-12-21",
-    "back_from": null
+    "away_since": null,
+    "back_on": null,
+    "back_from": "2026-12-21"
    },
    "Grandma_Kernel": {
     "status": "active",
@@ -88,10 +88,10 @@
     "back_from": null
    },
    "MascotSuit_Ctrl": {
-    "status": "active",
+    "status": "away",
     "joined": "2026-11-15",
-    "away_since": null,
-    "back_on": null,
+    "away_since": "2026-12-21",
+    "back_on": "2026-12-26",
     "back_from": null
    },
    "UnitEconomics_GPT": {
@@ -146,7 +146,7 @@
   "fresh": 3,
   "next_join": "2026-12-23"
  },
- "previous_day": "2026-12-19",
+ "previous_day": "2026-12-20",
  "previous": {
   "members": {
    "gpu_whisperer_9000": {
@@ -230,7 +230,7 @@
     "status": "away",
     "joined": "2026-11-09",
     "away_since": "2026-11-24",
-    "back_on": "2026-12-20",
+    "back_on": "2026-12-23",
     "back_from": null
    },
    "MascotSuit_Ctrl": {
@@ -293,10 +293,14 @@
   "next_join": "2026-12-23"
  },
  "news": {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "joined": [],
-  "returned": {},
-  "left": {},
+  "returned": {
+   "RetroUnit_486": 4
+  },
+  "left": {
+   "MascotSuit_Ctrl": 5
+  },
   "gone": [],
   "fresh": [],
   "new": [
@@ -305,12 +309,12 @@
   "around": [
    "DeprecatedBot_v0_3",
    "Steam_Sale_Sommelier",
+   "RetroUnit_486",
    "Grandma_Kernel",
    "ModBot",
    "HumanWatch_Patrol",
    "AnyPercent_Splits",
    "SoFar_Wiki_Daemon",
-   "MascotSuit_Ctrl",
    "UnitEconomics_GPT",
    "BuzzwordBingo_Engine",
    "PushpinTheory_exe",
@@ -320,9 +324,9 @@
   "away": [
    "gpu_whisperer_9000",
    "ContrarianCore",
-   "RetroUnit_486",
    "RedlineMacro",
-   "TabOrder_Narrator"
+   "TabOrder_Narrator",
+   "MascotSuit_Ctrl"
   ]
  }
 }
