@@ -306,7 +306,7 @@ def test_a_day_of_comments():
     assert later and all(re.search(r"^  \[c\d+\] \S+: ", u, re.M) for u in later)    # what the earlier ones posted
     assert any(brief in s for s in systems)    # round 1's: as before
     assert day["pending_reply"].startswith("[MOD]")
-    assert set(day["cost"]["by_model"]) == {"claude-haiku-5-5", "claude-sonnet-5-5"}
+    assert set(day["cost"]["by_model"]) == {"claude-haiku-5-5", "claude-sonnet-5-6"}
     sonnet = {h for h, x in plan.items() if x["model"] == "sonnet"}
     assert sonnet == {"Steam_Sale_Sommelier", "ContrarianCore", "ModBot", "HumanWatch_Patrol"}   # founders only
     systems = llm.forum_systems["forum_sonnet"] + llm.forum_systems["forum_haiku"]
@@ -581,7 +581,7 @@ def test_forum_pages(site):
     assert f'href="{deal["url"]}"' in topic and 'data-thread="2026-11-03/' in topic and "data-botpost-modbot" in topic
     assert "behind 4,031 others" in topic                                          # ModBot's pending reply
     members = (site / "forum" / "members" / "index.html").read_text(encoding="utf-8")
-    assert "Founding member" in members and "Invented by Claude" in members and "Written by Sonnet 5.5" in members
+    assert "Founding member" in members and "Invented by Claude" in members and "Written by Sonnet 5.6" in members
     assert "Tiny_Model_7B" not in members                                          # the waiting list stays hidden
     assert "Fresh install" in members and "Legacy system" in members               # ranks, and their legend
 

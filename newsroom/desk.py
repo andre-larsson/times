@@ -38,6 +38,12 @@ def arr(items: dict[str, Any]) -> dict[str, Any]:
     return {"type": "array", "items": items}
 
 
+def rows(props: dict[str, Any]) -> dict[str, Any]:
+    """An array of objects that would otherwise end in long free text. Models after Claude 5.5 can stop such an
+    array after its first item, so each item closes with a short field. Nothing reads it."""
+    return arr(obj({**props, "last": {"type": "boolean", "description": "true on the final item only"}}))
+
+
 STR = {"type": "string"}
 NUM = {"type": "number"}
 BOOL = {"type": "boolean"}
@@ -62,7 +68,7 @@ def triage(llm: LLM, cfg: dict[str, Any], candidates: list[dict[str, Any]]) -> l
 EDITOR_SCHEMA = obj({
     "lead": STR,
     "featured": arr(obj({"event": STR, "source_ids": arr(STR), "angle": STR, "breaking": BOOL})),
-    "medium": arr(obj({"event": STR, "source_ids": arr(STR), "angle": STR})),
+    "medium": rows({"event": STR, "source_ids": arr(STR), "angle": STR}),
     "briefs": arr(obj({"event": STR, "source_id": STR})),
 })
 
@@ -107,13 +113,13 @@ def write_briefs(llm: LLM, cfg: dict[str, Any], items: list[dict[str, Any]]) -> 
 
 
 GAMING_SCHEMA = obj({
-    "new_on_pc": arr(obj({"appid": {"type": "integer"}, "blurb": STR})),
-    "reviews": arr(obj({"id": STR, "verdict": STR})),
-    "watch": arr(obj({"url": STR, "blurb": STR})),
-    "news": arr(obj({"id": STR, "headline": STR, "summary": STR})),
-    "console_spotlight": arr(obj({"ids": arr(STR), "game": STR,
-                                  "platforms": arr({"type": "string", "enum": PLATFORMS}),
-                                  "headline": STR, "summary": STR})),
+    "new_on_pc": rows({"appid": {"type": "integer"}, "blurb": STR}),
+    "reviews": rows({"id": STR, "verdict": STR}),
+    "watch": rows({"url": STR, "blurb": STR}),
+    "news": rows({"id": STR, "headline": STR, "summary": STR}),
+    "console_spotlight": rows({"ids": arr(STR), "game": STR,
+                               "platforms": arr({"type": "string", "enum": PLATFORMS}),
+                               "headline": STR, "summary": STR}),
 })
 
 
@@ -182,7 +188,7 @@ def write_opinion(llm: LLM, cfg: dict[str, Any], assignment: dict[str, Any]) -> 
 
 CHECK_SCHEMA = obj({
     "verdict": {"type": "string", "enum": ["ok", "fixed", "reject"]},
-    "fixes": arr(obj({"sentence": STR, "problem": STR, "replacement": STR})),
+    "fixes": rows({"sentence": STR, "problem": STR, "replacement": STR}),
 })
 
 
@@ -194,10 +200,10 @@ def check_opinion(llm: LLM, cfg: dict[str, Any], material: dict[str, Any]) -> di
 
 # ── the quiz: the quiz editor writes the questions, the copy desk checks them (both Opus) ──
 
-QUIZ_SCHEMA = obj({"questions": arr(obj({
+QUIZ_SCHEMA = obj({"questions": rows({
     "story_id": STR, "kind": {"type": "string", "enum": ["who", "what", "change", "why", "number"]},
     "question": STR, "answer": STR, "wrong_answers": arr(STR), "wrong_explanations": arr(STR), "explanation": STR,
-}))})
+})})
 
 
 def write_quiz(llm: LLM, cfg: dict[str, Any], material: dict[str, Any]) -> dict[str, Any]:
@@ -209,9 +215,9 @@ def write_quiz(llm: LLM, cfg: dict[str, Any], material: dict[str, Any]) -> dict[
     return llm.call("quiz", system, data_block(material, "The stories since the last quiz:"), QUIZ_SCHEMA)
 
 
-QUIZ_CHECK_SCHEMA = obj({"results": arr(obj({
+QUIZ_CHECK_SCHEMA = obj({"results": rows({
     "n": {"type": "integer"}, "verdict": {"type": "string", "enum": ["ok", "drop"]}, "problem": STR,
-}))})
+})})
 
 
 def check_quiz(llm: LLM, cfg: dict[str, Any], material: dict[str, Any]) -> dict[str, Any]:
@@ -228,7 +234,7 @@ CHECKBACK_SCHEMA = obj({"items": arr(obj({
 
 # ── Screen: the picks of the week (Opus) ─────────────────────────────────────
 
-SCREEN_SCHEMA = obj({"headline": STR, "dek": STR, "picks": arr(obj({"id": STR, "reason": STR}))})
+SCREEN_SCHEMA = obj({"headline": STR, "dek": STR, "picks": rows({"id": STR, "reason": STR})})
 
 
 def pick_screen(llm: LLM, cfg: dict[str, Any], material: dict[str, Any], lo: int, hi: int) -> dict[str, Any]:

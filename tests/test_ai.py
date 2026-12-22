@@ -13,7 +13,7 @@ import pytest
 from newsroom import ai_edition, budget, store
 from newsroom import generate as gen
 from newsroom.config import load_config
-from newsroom.llm import LLM, Call, CreditError, Tally, TransientError
+from newsroom.llm import LLM, Call, CreditError, LLMError, Tally, TransientError
 from newsroom.render import build
 from tests.forum_fake import FORUM_TASKS, ForumAnswers
 from tests.test_pipeline import NOW, FakeClient, _harvest
@@ -388,9 +388,56 @@ def test_api_backend_sends_effort_per_task():
     llm._client = SimpleNamespace(messages=FakeMessages())
     assert llm.call("opinion_check", "sys", "hi", {"type": "object"}) == {"ok": True}
     assert sent["output_config"]["effort"] == "high" and sent["max_tokens"] == 8000
-    assert sent["model"] == "claude-opus-5-5" and "thinking" not in sent        # adaptive thinking is the default
+    assert sent["model"] == "claude-opus-5-6" and "thinking" not in sent        # adaptive thinking is the default
     llm.call("triage", "sys", "hi", {"type": "object"})
     assert "effort" not in sent["output_config"]
+
+
+def _api_llm(*responses):
+    """An API-backend LLM that gets these (stop_reason, content blocks) in order, and its request log."""
+    left, sent = list(responses), []
+
+    def create(**kw):
+        sent.append(kw)
+        stop, content = left.pop(0)
+        usage = SimpleNamespace(input_tokens=1000, output_tokens=100, cache_read_input_tokens=0,
+                                cache_creation_input_tokens=0)
+        return SimpleNamespace(usage=usage, stop_reason=stop, content=content)
+
+    llm = LLM(load_config(), "api", Tally(1.0), env={})
+    llm._client = SimpleNamespace(messages=SimpleNamespace(create=create))
+    return llm, sent
+
+
+def _text(text):
+    return SimpleNamespace(type="text", text=text)
+
+
+def test_output_that_misses_the_schema_is_retried_once():
+    llm, sent = _api_llm(("schema_enforcement_failed", [_text('{"ok": tr')]), ("end_turn", [_text('{"ok": true}')]))
+    assert llm.call("editor", "sys", "hi", {"type": "object"}) == {"ok": True}
+    call = llm.tally.calls[0]
+    assert len(sent) == 2 and call.requests == 2 and call.ok
+    assert call.usd == pytest.approx(2 * (1000 * 4 + 100 * 20) / 1e6)      # both tries are paid for
+
+    llm, sent = _api_llm(*[("schema_enforcement_failed", [])] * 2)
+    with pytest.raises(LLMError, match="never matched the schema"):
+        llm.call("editor", "sys", "hi", {"type": "object"})
+    assert len(sent) == 2 and not llm.tally.calls[0].ok
+
+
+def test_json_comes_from_the_last_text_block_and_refusals_say_so():
+    llm, _ = _api_llm(("end_turn", [_text('{"ok": fal'), _text('{"ok": true}')]))
+    assert llm.call("editor", "sys", "hi", {"type": "object"}) == {"ok": True}
+    llm, sent = _api_llm(("refusal", []))
+    with pytest.raises(LLMError, match="safety classifier"):
+        llm.call("editor", "sys", "hi", {"type": "object"})
+    assert len(sent) == 1
+
+
+def test_every_model_in_use_has_a_price():
+    cfg = load_config()
+    assert set(cfg["models"].values()) <= set(cfg["pricing"])
 
 
 def test_editor_short_on_briefs_is_topped_up(tmp_path, offline):

@@ -288,9 +288,9 @@ An argued column of about 800 words, **twice a week: Wednesday and Sunday** (`op
 - **Where:** the front-page rail for a week (`opinion.front_days`), its own page, an `/opinion/` list
   (and a nav link) once the first column exists, the archive and the feed. Labeled "Opinion" and "Column
   by Claude (AI)" everywhere.
-- **Thinking:** the Claude 5 models always think (adaptive thinking; it can't be turned off on Opus 5.5
+- **Thinking:** the Claude 5 models always think (adaptive thinking; it can't be turned off on Opus 5.6
   or Fable 5.2), and thinking tokens count toward `max_tokens`. All three column calls run at `high`
-  effort (`llm.effort`): Fable's default, one level above Opus 5.5's `medium`. Their `max_tokens` are
+  effort (`llm.effort`): Fable's default, one level above Opus 5.6's `medium`. Their `max_tokens` are
   large (8k / 16k / 8k) so thinking never cuts a column off; you pay only for what's used.
 - **Cost:** measured on the subscription, API-equivalent: Opus pick $0.14 (with 14 days of material),
   Fable column $0.25, fact-check $0.06–0.08. With 7 days of material and `high` effort, about
@@ -473,12 +473,12 @@ a model and prompt trial (2026-11-07), and a four-day simulation on the 4–7 No
     with a stake in the news...) and in different temperaments.
   - **Code picks** the newcomer's tone (playful 40%, dry 30%, serious 30%) and three ideas of that tone at
     random, so the model invents and code chooses.
-  - **Opus 5.5 writes** each idea up as a candidate: handle, role, card (40–80 words, one engine, no sample
+  - **Opus 5.6 writes** each idea up as a candidate: handle, role, card (40–80 words, one engine, no sample
     lines), sections, pace, rival, and its closest existing member.
   - **Code checks** the handle (format, likeness to every existing handle, no "human" or AI product names),
     card length (30–90 words), quoted lines, at most one fixed habit, the emoji rule, word overlap with every
     card and that the rival is around.
-  - **Sonnet 5.5 judges** without the drafter's claims: each candidate's closest member, overlap from 1
+  - **Sonnet 5.6 judges** without the drafter's claims: each candidate's closest member, overlap from 1
     (nothing in common) to 5 (same persona), and problems from a fixed list (real person or brand, pretends to
     be human, off-limits topic, sample lines, narrow engine, too many traits). For serious bots it compares
     what their angle is about and what they do with it. The least overlapping candidate that passes joins if
@@ -750,7 +750,7 @@ a model and prompt trial (2026-11-07), and a four-day simulation on the 4–7 No
   partisan politics, stereotypes or anything sexual; that block is gone (see "The prompt, by hand"). Still in
   code: no threads on stories about Anthropic or Claude, deaths, disasters or partisan
   politics. Articles and other bots' comments go in only inside `<data>`.
-- **Models: a mix, set per bot.** Sonnet 5.5 writes the five bots where timing matters most (ModBot,
+- **Models: a mix, set per bot.** Sonnet 5.6 (5.5 until 2026-12-22) writes the five bots where timing matters most (ModBot,
   ContrarianCore, Steam_Sale_Sommelier, HumanWatch_Patrol, ThreadForecaster); Haiku 5.5 at high effort writes
   the rest. Fable and Opus are out on cost. How witty the comments are depends more on the prompt and context
   (the rules, lengths, rivals, roster news, a real archive) than on the model. Cost follows the number of bots
@@ -1176,7 +1176,7 @@ low" and publishes a links edition.
 
 ## Cost estimate and tuning knobs
 
-Prices: Opus 5.5 is $4 in / $20 out per million tokens; Fable 5.2 is $8 / $40; Haiku 5.5 is $0.10 / $0.50;
+Prices: Opus 5.6 is $4 in / $20 out per million tokens; Fable 5.2 is $8 / $40; Haiku 5.5 is $0.10 / $0.50;
 web search is $0.01 per search.
 
 | Step, one edition a day | Model | Quiet day | Busy day |
@@ -1218,6 +1218,16 @@ web search is $0.01 per search.
 - The column and the newcomer ideas moved from Fable 5.1 to Fable 5.2 (2026-11-09): 20% cheaper per token
   ($8 / $40, was $10 / $50). At the same token counts a column is ~$0.47 (was ~$0.53), ~$0.56/month less;
   the Fable 5.1 figures above are as measured. Re-measure after the first 5.2 column.
+- **Opus and Sonnet moved from 5.5 to 5.6 (2026-12-22):** same prices, so the figures above still hold until
+  re-measured. What 5.6 needed beyond the new IDs:
+  - Sonnet's default effort fell from `high` to `medium`, so `forum_sonnet` and `persona_check` now set `high`.
+  - Output can stop without matching the schema (`schema_enforcement_failed`): `llm.py` tries once more, then
+    gives up on that call. JSON is read from the last text block, since an earlier one can be unfinished.
+  - An array can end after its first item when each item closes with long free text (one quiz question, one
+    medium story): `desk.rows` closes those items with a short `last` field that nothing reads.
+  - Most `max_tokens` caps of 8k or less were doubled: 5.6 needs room for about twice the expected output.
+  - Opus 5.6 requires 30-day data retention (standard for the API) and declines more biology and cryptography
+    requests; a declined call fails like any other.
 - Screen's picks of the week (from 2026-11-10, not yet measured) add ~$0.06–0.10 on Fridays, ~$0.30–0.45 a
   month: well inside the room left under the $40 target.
 - Discovery is the largest single item. Setting `search.discovery_every_days: 2` saves ~$5/month.
@@ -1392,15 +1402,15 @@ search:
 
 models:
   triage:   claude-haiku-5-5
-  editor:   claude-opus-5-5
-  featured: claude-opus-5-5
-  medium:   claude-opus-5-5
-  briefs:   claude-opus-5-5
-  gaming:   claude-opus-5-5
-  deals:    claude-opus-5-5
-  discover: claude-opus-5-5
+  editor:   claude-opus-5-6
+  featured: claude-opus-5-6
+  medium:   claude-opus-5-6
+  briefs:   claude-opus-5-6
+  gaming:   claude-opus-5-6
+  deals:    claude-opus-5-6
+  discover: claude-opus-5-6
   probe:    claude-haiku-5-5
-  screen:   claude-opus-5-5         # Screen's picks of the week
+  screen:   claude-opus-5-6         # Screen's picks of the week
 
 budget:
   monthly_usd: 40                   # paced over the calendar month; the workspace spend limit is $50
@@ -1458,9 +1468,9 @@ screen:                             # what to watch; models.screen writes the Fr
   classics: { count: 8, min_rating: 7.5, min_votes_movie: 1500, min_votes_tv: 400, min_age_years: 3, pages: 3 }
   picks:    { days: [fri], every_weeks: 1, min: 6, max: 8, candidates: 50, repeat_weeks: 8, front_days: 7 }
 
-pricing:                            # USD per million tokens (Nov 2026)
-  claude-opus-5-5:   { input: 4.00, output: 20.00, cache_read: 0.20, cache_write_5m: 5.00 }
-  claude-sonnet-5-5: { input: 2.00, output: 10.00, cache_read: 0.10, cache_write_5m: 2.50 }
+pricing:                            # USD per million tokens (Dec 2026)
+  claude-opus-5-6:   { input: 4.00, output: 20.00, cache_read: 0.20, cache_write_5m: 5.00 }
+  claude-sonnet-5-6: { input: 2.00, output: 10.00, cache_read: 0.10, cache_write_5m: 2.50 }
   claude-haiku-5-5:  { input: 0.10, output: 0.50,  cache_read: 0.01, cache_write_5m: 0.125 }
   web_search_per_1000: 10.00
 ```
@@ -1506,14 +1516,14 @@ pricing:                            # USD per million tokens (Nov 2026)
               "top10": { "week": { "start": "…", "end": "…" }, "url": "…",
                          "films": [ { "rank": 1, "title": "…", "weeks": 2, "kind": "movie", "match": { … } } ],
                          "tv": [ { "rank": 1, "title": "Show: Season 2", "show": "Show", "weeks": 1, "kind": "tv", "match": null } ] },
-              "picks": { "headline": "…", "dek": "…", "model": "claude-opus-5-5", "titles": [ { …, "reason": "…" } ] } },
+              "picks": { "headline": "…", "dek": "…", "model": "claude-opus-5-6", "titles": [ { …, "reason": "…" } ] } },
   "opinion": { "slug": "…", "kicker": "Opinion", "headline": "…", "dek": "…", "body": "…", "pull_quote": "…",
                "topic": "…", "thesis": "…", "focus": "cross", "format": "argument", "model": "claude-fable-5-2",
                "reading": [ { "headline": "…", "edition_id": "2026-11-05", "tier": "medium", "slug": "…",
                               "sources": [ { "name": "…", "url": "…" } ] } ] },
   "quiz": { "kicker": "Quiz", "headline": "The Saturday quiz", "dek": "Eight questions on …",
-            "period": { "start": "2026-11-04", "end": "2026-11-07" }, "model": "claude-opus-5-5",
-            "checked": { "model": "claude-opus-5-5", "dropped": [ { "question": "…", "answer": "…", "problem": "…" } ] },
+            "period": { "start": "2026-11-04", "end": "2026-11-07" }, "model": "claude-opus-5-6",
+            "checked": { "model": "claude-opus-5-6", "dropped": [ { "question": "…", "answer": "…", "problem": "…" } ] },
             "questions": [ { "question": "…", "options": ["…", "…", "…", "…"], "answer": 2, "explanation": "…",
                              "section": "tech", "story": { "headline": "…", "edition_id": "…", "tier": "featured",
                                                            "slug": "…", "sources": [ … ] } } ] }

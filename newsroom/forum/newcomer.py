@@ -115,7 +115,7 @@ def draft_schema(n: int) -> dict[str, Any]:
            "properties": {s: {"type": "number"} for s in SECTIONS}}
     cand = {"type": "object", "additionalProperties": False,
             "required": ["idea", "handle", "role", "card", "engine", "sections", "pace", "moods", "never_moods",
-                         "rival", "closest", "difference"],
+                         "rival", "closest", "difference", "last"],
             "properties": {"idea": {"type": "integer"}, "handle": {"type": "string"}, "role": {"type": "string"},
                            "card": {"type": "string"}, "engine": {"type": "string"}, "sections": sec,
                            "pace": {"type": "string", "enum": list(PACE)},
@@ -124,7 +124,9 @@ def draft_schema(n: int) -> dict[str, Any]:
                            "never_moods": {"type": "array", "description": "0 to 4",
                                            "items": {"type": "string", "enum": list(MOOD_NAMES)}},
                            "rival": {"type": "string"},
-                           "closest": {"type": "string"}, "difference": {"type": "string"}}}
+                           "closest": {"type": "string"}, "difference": {"type": "string"},
+                           # a short last field keeps the array going (see desk.rows)
+                           "last": {"type": "boolean", "description": "true on the final candidate only"}}}
     return {"type": "object", "additionalProperties": False, "required": ["candidates"],
             "properties": {"candidates": {"type": "array", "description": f"exactly {n}", "items": cand}}}
 

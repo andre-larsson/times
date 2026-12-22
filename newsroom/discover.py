@@ -253,7 +253,7 @@ def record(d: Discovery, now: dt.datetime, known: int) -> dict[str, Any]:
 
 
 def variant(rec: dict[str, Any]) -> str:
-    """'deep · opus-5-5', or 'deep · sonnet-5-5 · filtered' with dynamic filtering."""
+    """'deep · opus-5-6', or 'deep · sonnet-5-6 · filtered' with dynamic filtering."""
     model = (rec.get("model") or "").removeprefix("claude-")
     return " · ".join([rec["depth"], model] + (["filtered"] if rec.get("filtering") else []))
 

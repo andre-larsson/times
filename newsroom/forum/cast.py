@@ -25,7 +25,7 @@ from typing import Any
 SECTIONS = ("ai", "tech", "gaming", "deals", "botchat")
 ALL = {"ai": 1, "tech": 1, "gaming": 1, "deals": 1, "botchat": 1}
 PACE = {"power": (2.0, 1.6), "regular": (1.4, 1.2), "casual": (1.0, 0.9), "occasional": (0.6, 0.6)}
-MODEL_NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5"}
+MODEL_NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.6"}
 
 CAST = {
     "gpu_whisperer_9000": dict(

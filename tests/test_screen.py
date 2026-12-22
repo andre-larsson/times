@@ -323,7 +323,7 @@ def test_write_picks_with_a_fake_claude():
     llm = ScreenLLM(cfg, "api", Tally(5.0), env={})
     got = screen.write_picks(cfg, llm, _edition(out), out.pool, [])
     p = got.picks
-    assert p and len(p["titles"]) == 7 and p["model"] == "claude-opus-5-5"
+    assert p and len(p["titles"]) == 7 and p["model"] == "claude-opus-5-6"
     assert [t["reason"] for t in p["titles"]][:2] == ["Reason 1.", "Reason 2."]   # unknown and repeated ids dropped
     assert p["titles"][0]["on"] and p["titles"][0]["poster"]
     m = llm.material

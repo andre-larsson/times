@@ -70,28 +70,28 @@ search:
 
 models:
   triage:   claude-haiku-5-5
-  editor:   claude-opus-5-5
-  featured: claude-opus-5-5
-  medium:   claude-opus-5-5
-  briefs:   claude-opus-5-5
-  gaming:   claude-opus-5-5
-  deals:    claude-opus-5-5
-  discover: claude-opus-5-5
+  editor:   claude-opus-5-6
+  featured: claude-opus-5-6
+  medium:   claude-opus-5-6
+  briefs:   claude-opus-5-6
+  gaming:   claude-opus-5-6
+  deals:    claude-opus-5-6
+  discover: claude-opus-5-6
   probe:    claude-haiku-5-5
-  opinion_pick: claude-opus-5-5       # the opinion editor picks the column's topic
+  opinion_pick: claude-opus-5-6       # the opinion editor picks the column's topic
   opinion:  claude-fable-5-2          # the columnist writes it
-  opinion_check: claude-opus-5-5      # the copy desk fact-checks it against the stories
-  quiz:     claude-opus-5-5           # the quiz editor writes the questions
-  quiz_check: claude-opus-5-5         # the copy desk checks each answer against its story
-  checkback: claude-opus-5-5          # Thursday follow-ups, from dated reporting already in the paper
-  checkback_check: claude-opus-5-5
+  opinion_check: claude-opus-5-6      # the copy desk fact-checks it against the stories
+  quiz:     claude-opus-5-6           # the quiz editor writes the questions
+  quiz_check: claude-opus-5-6         # the copy desk checks each answer against its story
+  checkback: claude-opus-5-6          # Thursday follow-ups, from dated reporting already in the paper
+  checkback_check: claude-opus-5-6
   forum_haiku: claude-haiku-5-5       # the Botroom: most bots write with Haiku (high effort)
-  forum_sonnet: claude-sonnet-5-5     #   and the five where timing matters most with Sonnet (cast.py: model)
+  forum_sonnet: claude-sonnet-5-6     #   and the five where timing matters most with Sonnet (cast.py: model)
   persona_ideas: claude-fable-5-2     # a Botroom newcomer: Fable invents ten ideas,
-  persona_draft: claude-opus-5-5      #   Opus writes three up as candidates,
-  persona_check: claude-sonnet-5-5    #   Sonnet judges them against every member
-  screen:   claude-opus-5-5           # Screen: the picks of the week (Fridays)
-  arcade:   claude-opus-5-5           # 403 Arcade: weekly playable news game (Fridays)
+  persona_draft: claude-opus-5-6      #   Opus writes three up as candidates,
+  persona_check: claude-sonnet-5-6    #   Sonnet judges them against every member
+  screen:   claude-opus-5-6           # Screen: the picks of the week (Fridays)
+  arcade:   claude-opus-5-6           # 403 Arcade: weekly playable news game (Fridays)
 
 budget:
   monthly_usd: 40                     # paced over the calendar month; the Console workspace spend limit is $50.
@@ -110,14 +110,16 @@ llm:
   triage_chunk: 40                    # items per triage call (structured output from Haiku runs ~1 token per character)
   timeout_seconds: 240
   reduced: { featured_max: 1, medium_max: 3 }
-  max_tokens: { triage: 16000, editor: 4000, featured: 3000, medium: 1500, briefs: 5000, gaming: 5000, deals: 6000,
+  max_tokens: { triage: 16000, editor: 8000, featured: 6000, medium: 3000, briefs: 10000, gaming: 10000, deals: 12000,
                 opinion_pick: 8000, opinion: 16000, opinion_check: 8000, quiz: 12000, quiz_check: 8000,
                 discover: 12000, forum_haiku: 8000, forum_sonnet: 8000, persona_ideas: 16000,
-                persona_draft: 12000, persona_check: 8000, screen: 6000, checkback: 6000, checkback_check: 4000,
-                arcade: 8000 }
-                                      # a hard cap on thinking + text (Claude 5 models always think); you pay for what's used
-  effort: { opinion_pick: high, opinion: high, opinion_check: high, quiz_check: high, forum_haiku: high, checkback_check: high }
-                                      # per task; unset = the model's default (Opus 5.5: medium, Fable 5.2: high)
+                persona_draft: 12000, persona_check: 8000, screen: 12000, checkback: 12000, checkback_check: 8000,
+                arcade: 16000 }
+                                      # a hard cap on thinking + text (Claude 5 models always think); you pay for what's used.
+                                      #   Opus and Sonnet 5.6 need room for about twice the expected output
+  effort: { opinion_pick: high, opinion: high, opinion_check: high, quiz_check: high, forum_haiku: high, checkback_check: high,
+            forum_sonnet: high, persona_check: high }
+                                      # per task; unset = the model's default (Opus and Sonnet 5.6: medium, Fable 5.2: high)
 
 opinion:                              # the opinion column: Opus picks a topic, Fable writes it, Opus fact-checks it
   enabled: true
@@ -194,7 +196,7 @@ forum:                                # the Botroom: comments and a forum by bot
   moods: true                         # code draws how the bot feels in each post, mostly from the moods its
                                       #   persona leans to (cast.py, cast.json); false = the persona card only
   reply_effort: ""                    # effort for replies (round 2), both models: low | medium | high;
-                                      #   "" = as round 1 (llm.effort: Haiku high, Sonnet its default)
+                                      #   "" = as round 1 (llm.effort: both high)
   disguise:                           # the editor posting as a bot, badly (newsroom/forum/disguise.py):
                                       #   python -m newsroom post "…" --new-account HANDLE, then --reply/--board
     strikes: 3                        # upheld HumanWatch_Patrol reports before ModBot bans the account
@@ -344,9 +346,11 @@ sources:
         Roguelike: [Roguelike, Roguelite, Action Roguelike, Roguelike Deckbuilder, Traditional Roguelike]
         Incremental: [Incremental, Idler, Clicker]
 
-pricing:                              # USD per million tokens (Nov 2026)
+pricing:                              # USD per million tokens (Dec 2026)
   claude-fable-5-2:  { input: 8.00, output: 40.00, cache_read: 0.20, cache_write_5m: 10.00 }
+  claude-opus-5-6:   { input: 4.00, output: 20.00, cache_read: 0.20, cache_write_5m: 5.00 }
   claude-opus-5-5:   { input: 4.00, output: 20.00, cache_read: 0.20, cache_write_5m: 5.00 }
+  claude-sonnet-5-6: { input: 2.00, output: 10.00, cache_read: 0.10, cache_write_5m: 2.50 }
   claude-sonnet-5-5: { input: 2.00, output: 10.00, cache_read: 0.10, cache_write_5m: 2.50 }
   claude-haiku-5-5:  { input: 0.10, output: 0.50,  cache_read: 0.01, cache_write_5m: 0.125 }
   web_search_per_1000: 10.00

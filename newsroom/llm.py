@@ -143,7 +143,7 @@ class LLM:
 
     def model_for(self, task: str) -> str:
         models = self.cfg.get("models") or {}
-        return models.get(task) or models.get("default") or "claude-opus-5-5"
+        return models.get(task) or models.get("default") or "claude-opus-5-6"
 
     # ── public ───────────────────────────────────────────────────────────────
 
@@ -287,19 +287,21 @@ class LLM:
     def _call_api(self, call: Call, system: str, user: str, schema: dict[str, Any], max_tokens: int,
                   effort: str | None = None) -> dict:
         effort = effort or self.effort.get(call.task)
-        msg = self._create(
-            model=call.model,
-            max_tokens=max_tokens,
-            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user", "content": user}],
-            output_config={"format": {"type": "json_schema", "schema": schema},
-                           **({"effort": effort} if effort else {})},
-        )
-        self._add_usage(call, msg)
-        if msg.stop_reason == "max_tokens":
-            raise TransientError(f"output cut off at max_tokens={max_tokens}")
-        text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
-        return _parse(text)
+        for _ in range(2):                   # output that missed the schema gets one more try
+            msg = self._create(
+                model=call.model,
+                max_tokens=max_tokens,
+                system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+                messages=[{"role": "user", "content": user}],
+                output_config={"format": {"type": "json_schema", "schema": schema},
+                               **({"effort": effort} if effort else {})},
+            )
+            self._add_usage(call, msg)
+            if msg.stop_reason != "schema_enforcement_failed":
+                break
+        _check_stop(msg, max_tokens)
+        texts = [b.text for b in msg.content if getattr(b, "type", "") == "text"]
+        return _parse(texts[-1] if texts else "")        # an earlier block can hold unfinished JSON
 
     def _call_api_web(self, call: Call, system: str, user: str, schema: dict[str, Any], searches: int,
                       fetches: int, fetch_tokens: int, filtering: bool, max_tokens: int) -> tuple[dict, dict]:
@@ -328,13 +330,12 @@ class LLM:
             if getattr(getattr(msg, "container", None), "id", None):   # code execution: keep its container
                 container = {"container": msg.container.id}
             _collect(msg.content, looked)
+            _check_stop(msg, max_tokens)
             report = next((b for b in msg.content
                            if getattr(b, "type", "") == "tool_use" and getattr(b, "name", "") == "report"), None)
             if report is not None:
                 data = report.input if isinstance(report.input, dict) else _parse(str(report.input))
                 return data, looked
-            if msg.stop_reason == "max_tokens":
-                raise TransientError(f"output cut off at max_tokens={max_tokens}")
             messages.append({"role": "assistant", "content": msg.content})
             if msg.stop_reason == "pause_turn":          # a long search turn: send it back to continue
                 continue
@@ -421,8 +422,7 @@ class LLM:
                 **cfg_out,
             )
             self._add_usage(call, msg)
-            if msg.stop_reason == "max_tokens":
-                raise TransientError(f"output cut off at max_tokens={max_tokens}")
+            _check_stop(msg, max_tokens)
             text_parts = [getattr(b, "text", "") for b in msg.content if getattr(b, "type", "") == "text"]
             if text_parts:
                 last_text = "\n".join(t for t in text_parts if t)
@@ -586,6 +586,17 @@ class LLM:
             raise TransientError(f"claude -p error: {text[:200]}")
         return {"turns": int(result_ev.get("num_turns") or turns), "text": str(result_ev.get("result") or ""),
                 "max_turns_reached": False}
+
+
+def _check_stop(msg: Any, max_tokens: int) -> None:
+    """Raise when a response ended early: its JSON or tool calls can be missing or cut short."""
+    if msg.stop_reason == "max_tokens":
+        raise TransientError(f"output cut off at max_tokens={max_tokens}")
+    if msg.stop_reason == "schema_enforcement_failed":       # models after Claude 5.5
+        raise TransientError("the output never matched the schema")
+    if msg.stop_reason == "refusal":
+        category = getattr(getattr(msg, "stop_details", None), "category", None)
+        raise TransientError(f"declined by a safety classifier ({category or 'no category'})")
 
 
 def _collect(content: list[Any], looked: dict[str, list]) -> None:

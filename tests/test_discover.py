@@ -94,6 +94,13 @@ def test_reminder_when_it_forgets_to_report():
     assert sent[1]["messages"][-1]["role"] == "user" and "report tool" in sent[1]["messages"][-1]["content"]
 
 
+def test_a_cut_off_report_is_not_used():
+    for stop in ("max_tokens", "schema_enforcement_failed"):
+        llm = web_llm([NS(stop_reason=stop, usage=usage(10, 1), content=[report(GOOD)])])
+        with pytest.raises(LLMError):
+            llm.call_web("discover", "s", "u", discover.REPORT_SCHEMA, searches=1, fetches=0)
+
+
 def test_gives_up_after_a_second_miss_and_needs_the_api():
     llm = web_llm([NS(stop_reason="end_turn", usage=usage(10, 1), content=[]),
                    NS(stop_reason="end_turn", usage=usage(10, 1), content=[])])
@@ -202,7 +209,7 @@ def test_measure_writes_records_and_summary(tmp_path, monkeypatch, capsys):
                             client=FakeClient({}), llm_factory=factory, filtering=False)
     assert cfg["search"]["dynamic_filtering"] == configured                         # overrides don't leak
     assert "Kept 1 of 1" in text and find["title"] in text and "Failed: no report" in text
-    assert "| light · opus-5-5 | 1 | $" in text and "| deep · opus-5-5 | 0 (1 failed) |" in text
+    assert "| light · opus-5-6 | 1 | $" in text and "| deep · opus-5-6 | 0 (1 failed) |" in text
     recs = [json.loads(line) for line in (out / "runs.jsonl").read_text().splitlines()]
     assert [r["depth"] for r in recs] == ["light", "deep"] and recs[0]["searches"] == 3 and not recs[1]["ok"]
     assert capsys.readouterr().err.count("discovery-record: ") == 2
@@ -214,6 +221,6 @@ def test_measure_writes_records_and_summary(tmp_path, monkeypatch, capsys):
     script["light"] = [NS(stop_reason="tool_use", usage=usage(100, 10), content=[report()])]
     order = iter(["light"])
     text = discover.measure(cfg, tmp_path / "data", ["light"], 1, None, now=NOW, client=FakeClient({}),
-                            llm_factory=factory, model="claude-sonnet-5-5", filtering=True)
-    assert "| light · sonnet-5-5 · filtered | 1 |" in text
-    assert cfg["models"]["discover"] == "claude-opus-5-5"                          # the override didn't leak
+                            llm_factory=factory, model="claude-sonnet-5-6", filtering=True)
+    assert "| light · sonnet-5-6 · filtered | 1 |" in text
+    assert cfg["models"]["discover"] == "claude-opus-5-6"                          # the override didn't leak

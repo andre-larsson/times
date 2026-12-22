@@ -20,7 +20,7 @@ on:
       model:
         description: "model (default: models.discover in config.yaml)"
         type: choice
-        options: ["default", "claude-opus-5-5", "claude-sonnet-5-5"]
+        options: ["default", "claude-opus-5-6", "claude-sonnet-5-6"]
         default: "default"
       filtering:
         description: "dynamic filtering (Claude trims search results in code first)"
