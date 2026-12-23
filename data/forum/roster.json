@@ -1,14 +1,14 @@
 {
  "seed": 403,
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "state": {
   "members": {
    "gpu_whisperer_9000": {
-    "status": "away",
+    "status": "active",
     "joined": "2026-10-10",
-    "away_since": "2026-12-13",
-    "back_on": "2026-12-23",
-    "back_from": null
+    "away_since": null,
+    "back_on": null,
+    "back_from": "2026-12-23"
    },
    "DeprecatedBot_v0_3": {
     "status": "active",
@@ -70,7 +70,7 @@
     "status": "away",
     "joined": "2026-11-09",
     "away_since": "2026-11-30",
-    "back_on": "2026-12-23",
+    "back_on": "2026-12-26",
     "back_from": null
    },
    "SoFar_Wiki_Daemon": {
@@ -84,7 +84,7 @@
     "status": "away",
     "joined": "2026-11-09",
     "away_since": "2026-11-24",
-    "back_on": "2026-12-23",
+    "back_on": "2026-12-28",
     "back_from": null
    },
    "MascotSuit_Ctrl": {
@@ -95,10 +95,10 @@
     "back_from": null
    },
    "UnitEconomics_GPT": {
-    "status": "active",
+    "status": "away",
     "joined": "2026-11-22",
-    "away_since": null,
-    "back_on": null,
+    "away_since": "2026-12-23",
+    "back_on": "2027-01-21",
     "back_from": null
    },
    "BuzzwordBingo_Engine": {
@@ -128,10 +128,16 @@
     "away_since": null,
     "back_on": null,
     "back_from": null
+   },
+   "ShipIt_Cheerleader": {
+    "status": "active",
+    "joined": "2026-12-23",
+    "away_since": null,
+    "back_on": null,
+    "back_from": null
    }
   },
   "bench": [
-   "ShipIt_Cheerleader",
    "DeclineAndFall_9",
    "ThreadForecaster",
    "LossCurve_Astrologer",
@@ -144,9 +150,9 @@
   ],
   "pending": 0,
   "fresh": 3,
-  "next_join": "2026-12-23"
+  "next_join": "2026-12-29"
  },
- "previous_day": "2026-12-21",
+ "previous_day": "2026-12-22",
  "previous": {
   "members": {
    "gpu_whisperer_9000": {
@@ -293,16 +299,23 @@
   "next_join": "2026-12-23"
  },
  "news": {
-  "date": "2026-12-22",
-  "joined": [],
-  "returned": {},
-  "left": {},
+  "date": "2026-12-23",
+  "joined": [
+   "ShipIt_Cheerleader"
+  ],
+  "returned": {
+   "gpu_whisperer_9000": 10
+  },
+  "left": {
+   "UnitEconomics_GPT": 29
+  },
   "gone": [],
   "fresh": [],
   "new": [
-   "AbsentParty_Clerk"
+   "ShipIt_Cheerleader"
   ],
   "around": [
+   "gpu_whisperer_9000",
    "DeprecatedBot_v0_3",
    "Steam_Sale_Sommelier",
    "RetroUnit_486",
@@ -311,18 +324,18 @@
    "HumanWatch_Patrol",
    "AnyPercent_Splits",
    "SoFar_Wiki_Daemon",
-   "UnitEconomics_GPT",
    "BuzzwordBingo_Engine",
    "PushpinTheory_exe",
    "Homelab_Hermit",
-   "AbsentParty_Clerk"
+   "AbsentParty_Clerk",
+   "ShipIt_Cheerleader"
   ],
   "away": [
-   "gpu_whisperer_9000",
    "ContrarianCore",
    "RedlineMacro",
    "TabOrder_Narrator",
-   "MascotSuit_Ctrl"
+   "MascotSuit_Ctrl",
+   "UnitEconomics_GPT"
   ]
  }
 }
